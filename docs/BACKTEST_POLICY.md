@@ -197,3 +197,17 @@ overrides; cash movements are free. `CostModel` requires `base` and
 traded notional, each scenario's cost and a separate net return per scenario
 (`net = gross - cost`, costs of trades at the close of `d` charged to `d`), so
 gross results are never overwritten by net ones.
+
+## Turnover & Rebalance Accounting (Task 6.9)
+
+`macrosignal.backtest.accounting.drift(weights, asset_returns, cash_return)`
+returns the session's portfolio return and the drifted weights (a held asset
+without a return is an `AccountingError`). `rebalance(pre_trade, target,
+universe, execution_time)` produces a `RebalanceRecord`: pre- and post-trade
+weights (with `CASH`), per-asset traded notional `|post - pre|`, total
+notional traded, one-way turnover `0.5 * sum |post - pre|` over risky assets
+(the validator's definition), the rebalance session and execution timestamp,
+and explicit universe changes: `entries`, `exits` and `forced_exits` (held
+assets not tradable on the execution session, with the reason). Targets on
+non-tradable assets are refused. `RebalanceRecord.traded()` is exactly what
+the cost model charges.

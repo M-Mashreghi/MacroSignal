@@ -101,8 +101,8 @@ Update only after verification.
 - [x] **Task 6.5** — Blocking Decision-Time Availability Gate — Commit: `750cc8a` — GitHub: `pushed`
 - [x] **Task 6.6** — Signal-Time / Decision-Time / Execution-Time Policy — Commit: `2dd360d` — GitHub: `pushed`
 - [x] **Task 6.7** — Execution Price & Return-Contract Validator — Commit: `b24b80e` — GitHub: `pushed`
-- [x] **Task 6.8** — Transaction Cost & Slippage Model — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 6.9** — Turnover & Rebalance Accounting — Commit: `—` — GitHub: `—`
+- [x] **Task 6.8** — Transaction Cost & Slippage Model — Commit: `e9b23a6` — GitHub: `pushed`
+- [x] **Task 6.9** — Turnover & Rebalance Accounting — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 6.10** — Portfolio Execution Simulator with Cash — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.11** — Benchmark & Strategy Ablation Backtests — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.12** — Backtest Run Manifest & Artifact Writer — Commit: `—` — GitHub: `—`
