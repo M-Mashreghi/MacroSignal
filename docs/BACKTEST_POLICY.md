@@ -152,3 +152,20 @@ naming every offending source, feature, `available_at` and the decision time;
 the run stops. Passed checks append a `GateRecord` (inputs counted, latest
 availability and the input that set it) for the audit trail. The gate has no
 disable switch; the simulator (Task 6.10) calls it for every decision.
+
+## Event-to-Trade Timeline (Task 6.6)
+
+`macrosignal.backtest.timeline.resolve_timeline(information_time, preset,
+resolver, signal_delay, decision_delay, min_lead)` returns a
+`ResolvedTimeline`: the `DecisionTimeline` (information, signal, decision,
+execution and mark times) plus signal session, execution session and fill
+field. Presets resolve through the trading calendar: `next_session_close`
+fills at the close of the session after the signal session (the first session
+closing after the decision); `next_session_open` at the first open strictly
+after the decision; `same_day_close` at the first close at least `min_lead`
+(15 minutes by default) after the decision, else the next close. The mark time
+is the execution session's close. `scheduled_timeline(signal_session, preset)`
+covers routine decisions (at the signal session close, or `min_lead` before it
+for `same_day_close`). `check_fill(...)` rejects explicitly requested fills at
+or before the decision, same-day closes without the lead, and
+`next_session_close` fills on the signal bar itself.

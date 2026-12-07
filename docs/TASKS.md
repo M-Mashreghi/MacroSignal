@@ -98,8 +98,8 @@ Update only after verification.
 - [x] **Task 6.2** — Chronological Split Utilities — Commit: `b83048b` — GitHub: `pushed`
 - [x] **Task 6.3** — Expanding-Window Walk-Forward Engine — Commit: `db14d8e` — GitHub: `pushed`
 - [x] **Task 6.4** — Rolling-Window Walk-Forward Engine — Commit: `bc680a5` — GitHub: `pushed`
-- [x] **Task 6.5** — Blocking Decision-Time Availability Gate — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 6.6** — Signal-Time / Decision-Time / Execution-Time Policy — Commit: `—` — GitHub: `—`
+- [x] **Task 6.5** — Blocking Decision-Time Availability Gate — Commit: `750cc8a` — GitHub: `pushed`
+- [x] **Task 6.6** — Signal-Time / Decision-Time / Execution-Time Policy — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 6.7** — Execution Price & Return-Contract Validator — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.8** — Transaction Cost & Slippage Model — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.9** — Turnover & Rebalance Accounting — Commit: `—` — GitHub: `—`
