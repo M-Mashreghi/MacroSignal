@@ -102,8 +102,8 @@ Update only after verification.
 - [x] **Task 6.6** — Signal-Time / Decision-Time / Execution-Time Policy — Commit: `2dd360d` — GitHub: `pushed`
 - [x] **Task 6.7** — Execution Price & Return-Contract Validator — Commit: `b24b80e` — GitHub: `pushed`
 - [x] **Task 6.8** — Transaction Cost & Slippage Model — Commit: `e9b23a6` — GitHub: `pushed`
-- [x] **Task 6.9** — Turnover & Rebalance Accounting — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 6.10** — Portfolio Execution Simulator with Cash — Commit: `—` — GitHub: `—`
+- [x] **Task 6.9** — Turnover & Rebalance Accounting — Commit: `2477c63` — GitHub: `pushed`
+- [x] **Task 6.10** — Portfolio Execution Simulator with Cash — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 6.11** — Benchmark & Strategy Ablation Backtests — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.12** — Backtest Run Manifest & Artifact Writer — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.13** — Deterministic Backtest Regression Fixture — Commit: `—` — GitHub: `—`

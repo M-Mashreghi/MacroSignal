@@ -112,3 +112,23 @@ def returns() -> dict[str, AssetReturnSeries]:
         a: compute_returns(METADATA[a], research_prices(a), RESEARCH, CAL, START, END)
         for a in METADATA
     }
+
+
+def universe_fn(metadata: dict[str, AssetMetadata] | None = None):  # type: ignore[no-untyped-def]
+    """Tradable universe per session from asset metadata (lifecycle + coverage)."""
+    from macrosignal.portfolio.universe import ExclusionReason, TradableUniverse
+
+    meta = metadata or METADATA
+
+    def resolve(d: date) -> TradableUniverse:
+        assets, excluded = [], {}
+        for a, m in meta.items():
+            if d < m.first_tradable_date:
+                excluded[a] = ExclusionReason.BEFORE_INCEPTION
+            elif m.last_tradable_date is not None and d > m.last_tradable_date:
+                excluded[a] = ExclusionReason.AFTER_LAST_TRADABLE
+            else:
+                assets.append(a)
+        return TradableUniverse(date=d, assets=tuple(assets), excluded=excluded)
+
+    return resolve

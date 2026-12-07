@@ -211,3 +211,24 @@ and explicit universe changes: `entries`, `exits` and `forced_exits` (held
 assets not tradable on the execution session, with the reason). Targets on
 non-tradable assets are refused. `RebalanceRecord.traded()` is exactly what
 the cost model charges.
+
+## Execution Simulator with Cash (Task 6.10)
+
+`macrosignal.backtest.simulator.Simulator(contract, resolver, returns, cash,
+universe, costs, constraints, schedule).run(strategy, start, end)` is the
+daily close-to-close simulator. Each session: holdings from the previous close
+earn research returns and uninvested capital earns the contract's cash
+return (a missing cash return stops the run, it never defaults to zero);
+on each scheduled signal session the timeline is resolved with
+`scheduled_timeline`, the strategy receives a `DecisionContext` (decision
+time, execution session, tradable universe on that session, current weights,
+returns of sessions closed by the decision) and returns target weights with
+the stamped inputs it used; the availability gate and the unified weight
+validator run on every decision; at the execution session's close the drifted
+holdings are rebalanced (assets without a price that session cannot be
+traded) and positions in assets leaving the tradable universe are liquidated
+to cash at their last tradable close. Traded notional (scaled to start-of-day
+value) feeds the cost model, giving gross and per-scenario net returns and
+NAVs. The first session has no holding period (start all cash). Cash series,
+research specs and the contract must agree; `next_session_open` is refused
+because it needs open-to-close returns.
