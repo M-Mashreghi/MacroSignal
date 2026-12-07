@@ -94,8 +94,8 @@ Update only after verification.
 
 ## Phase 6 — Walk-Forward Backtesting & Execution Simulation
 
-- [x] **Task 6.1** — U.S. Trading Calendar & Session Resolver — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 6.2** — Chronological Split Utilities — Commit: `—` — GitHub: `—`
+- [x] **Task 6.1** — U.S. Trading Calendar & Session Resolver — Commit: `e3ea450` — GitHub: `pushed`
+- [x] **Task 6.2** — Chronological Split Utilities — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 6.3** — Expanding-Window Walk-Forward Engine — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.4** — Rolling-Window Walk-Forward Engine — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.5** — Blocking Decision-Time Availability Gate — Commit: `—` — GitHub: `—`

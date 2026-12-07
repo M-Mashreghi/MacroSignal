@@ -97,3 +97,17 @@ separate from the market calendar. It rolls dates over weekends / holidays
 exchange time: `last_closed_session(t)` (latest session whose close is at or
 before `t`), `first_open_after(t)` and `first_close_after(t)` (first session
 whose open / close is strictly after `t`). Early closes (13:00 ET) are honoured.
+
+## Chronological Splits (Task 6.2)
+
+`macrosignal.backtest.splits.walk_forward_splits(start, end, resolver, ...)`
+(or `split_plan_from_config(WalkForwardSplitSpec, ...)`) builds a `SplitPlan`
+of `ChronoSplit` folds with explicit `train`, optional `validation` and `test`
+date ranges snapped to trading sessions. Folds are ordered and never overlap
+(`train < validation < test`, consecutive test windows contiguous and
+disjoint); `expanding` windows start at the sample start, `rolling` windows
+keep `rolling_train_years`. Boundaries are anchored on the declared sample
+start so month arithmetic never drifts. The first training window must hold at
+least `minimum_train_years` and `min_train_sessions` sessions (`SplitError`
+otherwise). `SplitPlan.to_record()` gives the JSON definition plus its
+`plan_hash` for the run manifest. Random splits are not offered.
