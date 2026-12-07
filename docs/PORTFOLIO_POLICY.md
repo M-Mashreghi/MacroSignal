@@ -100,3 +100,28 @@ ex-ante volatility and convergence. A non-positive-definite covariance gets a
 small diagonal ridge (recorded); if the optimizer fails or contributions are
 not within `tolerance` of equal, inverse-volatility weights are used and
 flagged. Estimates from after the rebalance session are refused.
+
+## Constrained Mean-Variance & Unified Validator (Task 5.13)
+
+`macrosignal.portfolio.validator.validate_weights(target, universe,
+WeightConstraints, previous)` is the single check applied to the output of
+every portfolio method. It reports (never repairs) every violation of: finite
+weights, weights plus cash summing to 1, per-asset `min_weight` / `max_weight`,
+the shorting policy (`allow_short`), leverage (`max_gross` on gross exposure),
+cash bounds (`min_cash`; negative cash only with `allow_borrowing`), one-way
+turnover `0.5 * sum |w - w_prev|` against the previous weights
+(`max_turnover`), tradability on the session and the session date itself.
+`require_valid(...)` raises `WeightValidationError` listing all violations.
+
+`macrosignal.portfolio.mean_variance.mean_variance(universe, estimate,
+ExpectedReturns, decision_time, cash, MeanVarianceSettings, previous)` is the
+optional research baseline `max mu'w - (lambda/2) w'Sw` (SLSQP) under the same
+`WeightConstraints` (bounds, long-only by default, `sum w <= max_gross`, cash
+floor, turnover budget). Inputs must be ex-ante: expected returns created after
+`decision_time` and covariance estimates fitted after the decision or on a
+later session raise `InputChronologyError`. Assets that are not tradable or
+lack a risk estimate or expected return are excluded with reasons. If the
+problem is infeasible, the optimizer fails, or the solution does not pass the
+validator, the deterministic fallback is the previous weights (restricted to
+the tradable universe, when they are valid) and otherwise all cash; the
+fallback is flagged in the notes and report.
