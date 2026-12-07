@@ -1,171 +1,95 @@
-"""Return / execution / cash / timing contracts (Task 1.8)."""
+"""Execution-price & return-contract validator (Task 6.7)."""
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
-from pathlib import Path
-from typing import Any
-from zoneinfo import ZoneInfo
+from datetime import timedelta
 
 import pytest
-from pydantic import ValidationError
 
-from macrosignal.config import load_research_config
-from macrosignal.domain import (
-    EXECUTION_PRESETS,
-    AvailabilityStamp,
-    AvailabilityViolation,
-    CashReturnSpec,
-    DecisionTimeline,
-    ExecutionPresetName,
-    ExecutionPriceSpec,
-    PriceField,
-    ReconciliationPolicy,
-    ResearchReturnSpec,
-    ReturnExecutionContract,
-    RiskFreeSpec,
-    get_execution_preset,
+from fakes_backtest import (
+    METADATA,
+    RESEARCH,
+    RESOLVER,
+    contract,
+    execution_prices,
+    returns,
 )
-
-NY = ZoneInfo("America/New_York")
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def _research(**kw: Any) -> ResearchReturnSpec:
-    data = {
-        "convention": "adjusted_close_to_adjusted_close",
-        "price_field": "adjusted_close",
-        "adjustment_policy": "split_and_dividend_adjusted",
-    }
-    data.update(kw)
-    return ResearchReturnSpec.model_validate(data)
-
-
-def _contract(**kw: Any) -> ReturnExecutionContract:
-    data: dict[str, Any] = {
-        "research_return": _research(),
-        "execution_price": {"field": "close", "adjustment_policy": "split_adjusted"},
-        "preset": EXECUTION_PRESETS[ExecutionPresetName.NEXT_SESSION_CLOSE],
-        "cash": {"mode": "zero"},
-        "risk_free": {"mode": "zero"},
-        "reconciliation": "research_returns_raw_fills_for_timing_and_costs",
-    }
-    data.update(kw)
-    return ReturnExecutionContract.model_validate(data)
-
-
-def test_valid_contract() -> None:
-    c = _contract()
-    assert c.research_return.includes_dividends
-    assert c.preset.session_offset == 1
-    assert ReturnExecutionContract.model_validate_json(c.model_dump_json()) == c
-
-
-@pytest.mark.parametrize(
-    ("convention", "field", "policy"),
-    [
-        ("adjusted_close_to_adjusted_close", "close", "unadjusted"),
-        ("adjusted_close_to_adjusted_close", "adjusted_close", "split_adjusted"),
-        ("total_return_index", "adjusted_close", "split_and_dividend_adjusted"),
-        ("close_to_close_price_only", "close", "unadjusted"),
-    ],
+from macrosignal.backtest.contract import (
+    ContractValidationError,
+    contract_record,
+    validate_execution_inputs,
 )
-def test_incompatible_return_inputs_rejected(convention: str, field: str, policy: str) -> None:
-    with pytest.raises(ValidationError, match="incompatible"):
-        _research(convention=convention, price_field=field, adjustment_policy=policy)
+from macrosignal.domain import ResearchReturnSpec
+
+RET = returns()
+PRICES = {a: execution_prices(a) for a in METADATA}
 
 
-def test_execution_price_must_be_tradable() -> None:
-    with pytest.raises(ValidationError, match="not a tradable execution field"):
-        ExecutionPriceSpec(field="adjusted_close", adjustment_policy="split_adjusted")
-    with pytest.raises(ValidationError, match="never traded"):
-        ExecutionPriceSpec(field="close", adjustment_policy="split_and_dividend_adjusted")
-
-
-def test_preset_field_must_match_execution_price() -> None:
-    with pytest.raises(ValidationError, match="fills at close"):
-        _contract(execution_price={"field": "open", "adjustment_policy": "unadjusted"})
-    ok = _contract(
-        execution_price={"field": "open", "adjustment_policy": "unadjusted"},
-        preset=get_execution_preset("next_session_open"),
+def _check(**kw):  # type: ignore[no-untyped-def]
+    args = dict(
+        contract=contract(),
+        metadata=METADATA,
+        execution_prices=PRICES,
+        research_returns=RET,
+        resolver=RESOLVER,
     )
-    assert ok.preset.execution_field is PriceField.OPEN
+    args.update(kw)
+    validate_execution_inputs(**args)
 
 
-def test_mixed_basis_requires_reconciliation() -> None:
-    with pytest.raises(ValidationError, match="reconciliation policy"):
-        _contract(reconciliation="none")
-    price_only = _research(
+def _problems(**kw) -> list[str]:  # type: ignore[no-untyped-def]
+    with pytest.raises(ContractValidationError) as exc:
+        _check(**kw)
+    return exc.value.problems
+
+
+def test_consistent_inputs_pass() -> None:
+    _check()
+    _check(
+        contract=contract("next_session_open"),
+        execution_prices={a: execution_prices(a, "open") for a in METADATA},
+    )
+
+
+def test_wrong_execution_field_or_adjustment() -> None:
+    probs = _problems(contract=contract("next_session_open"))  # close prices, open preset
+    assert any("is not the contract's open/split_adjusted" in p for p in probs)
+    adj = [p.model_copy(update={"adjustment_policy": "unadjusted"}) for p in PRICES["SPY"][:3]]
+    probs = _problems(execution_prices={**PRICES, "SPY": adj + PRICES["SPY"][3:]})
+    assert any("SPY: execution prices mix" in p for p in probs)
+
+
+def test_timestamps_provider_and_duplicates() -> None:
+    p0 = PRICES["TLT"][0]
+    shifted = p0.model_copy(update={"timestamp": p0.timestamp - timedelta(minutes=1)})
+    probs = _problems(execution_prices={**PRICES, "TLT": [shifted, *PRICES["TLT"][1:]]})
+    assert any("is not stamped at" in p for p in probs)
+    other = p0.model_copy(update={"provider": "OTHER"})
+    probs = _problems(execution_prices={**PRICES, "TLT": [other, *PRICES["TLT"]]})
+    assert any("provider/currency" in p for p in probs) and any("duplicate" in p for p in probs)
+
+
+def test_research_returns_and_metadata_must_match_contract() -> None:
+    price_only = ResearchReturnSpec(
         convention="close_to_close_price_only",
         price_field="close",
         adjustment_policy="split_adjusted",
     )
-    assert not price_only.includes_dividends
-    _contract(research_return=price_only, reconciliation="none")
-    with pytest.raises(ValidationError, match="only meaningful"):
-        _contract(research_return=price_only)
-    assert ReconciliationPolicy.NONE.value == "none"
-
-
-def test_cash_and_risk_free_explicit() -> None:
-    with pytest.raises(ValidationError, match="proxy_series_id"):
-        CashReturnSpec(mode="proxy")
-    with pytest.raises(ValidationError, match="must not declare"):
-        CashReturnSpec(mode="zero", proxy_series_id="DTB3")
-    assert CashReturnSpec(mode="proxy", proxy_series_id="DTB3").proxy_series_id == "DTB3"
-    with pytest.raises(ValidationError, match="requires series_id"):
-        RiskFreeSpec(mode="treasury_bill_proxy")
-    with pytest.raises(ValidationError, match="mode"):
-        CashReturnSpec.model_validate({})
-
-
-def test_presets_cover_configured_names() -> None:
-    assert {p.value for p in EXECUTION_PRESETS} == {
-        "next_session_close",
-        "next_session_open",
-        "same_day_close",
+    bad = {**RET, "GLD": RET["GLD"].model_copy(update={"spec": price_only})}
+    assert any("GLD: research returns computed" in p for p in _problems(research_returns=bad))
+    meta = {
+        **METADATA,
+        "SPY": METADATA["SPY"].model_copy(update={"price_adjustment_policy": "split_adjusted"}),
     }
-    for path in ("configs/research/demo_daily.yaml", "configs/research/walk_forward.yaml"):
-        cfg = load_research_config(ROOT / path).config
-        name = cfg.execution.preset  # type: ignore[union-attr]
-        assert get_execution_preset(name).name.value == name
-    with pytest.raises(ValueError, match="unknown execution preset"):
-        get_execution_preset("same_bar_close")
+    assert any("cannot supply dividend-inclusive" in p for p in _problems(metadata=meta))
+    assert RESEARCH == RET["SPY"].spec
+    missing = _problems(execution_prices={a: v for a, v in PRICES.items() if a != "GLD"})
+    assert "GLD: no execution prices" in missing
 
 
-def _timeline(**kw: Any) -> DecisionTimeline:
-    data = {
-        "information_time": datetime(2026, 10, 15, 8, 30, tzinfo=NY),
-        "signal_time": datetime(2026, 10, 15, 17, 0, tzinfo=NY),
-        "decision_time": datetime(2026, 10, 15, 17, 5, tzinfo=NY),
-        "execution_time": datetime(2026, 10, 16, 16, 0, tzinfo=NY),
-        "mark_time": datetime(2026, 10, 16, 16, 0, tzinfo=NY),
-    }
-    data.update(kw)
-    return DecisionTimeline.model_validate(data)
-
-
-def test_timeline_ordering() -> None:
-    _timeline()
-    with pytest.raises(ValidationError, match="signal_time precedes"):
-        _timeline(signal_time=datetime(2026, 10, 15, 8, 0, tzinfo=NY))
-    with pytest.raises(ValidationError, match="strictly after decision_time"):
-        _timeline(execution_time=datetime(2026, 10, 15, 17, 5, tzinfo=NY))
-    with pytest.raises(ValidationError, match="mark_time precedes"):
-        _timeline(mark_time=datetime(2026, 10, 16, 15, 0, tzinfo=NY))
-    with pytest.raises(ValidationError):
-        _timeline(decision_time=datetime(2026, 10, 15, 17, 5))
-
-
-def test_availability_gate() -> None:
-    tl = _timeline()
-    ok = AvailabilityStamp(
-        available_at=datetime(2026, 10, 15, 8, 30, tzinfo=NY), precision="exact_timestamp"
-    )
-    tl.check_inputs([ok])
-    tl.check_inputs([])
-    late = AvailabilityStamp(
-        available_at=tl.information_time + timedelta(seconds=1), precision="exact_timestamp"
-    )
-    with pytest.raises(AvailabilityViolation, match="after information_time"):
-        tl.check_inputs([ok, late])
+def test_contract_record_for_manifest() -> None:
+    rec = contract_record(contract())
+    assert rec["preset"]["name"] == "next_session_close"
+    assert rec["execution_price"] == {"field": "close", "adjustment_policy": "split_adjusted"}
+    assert rec["contract_hash"] == contract_record(contract())["contract_hash"]
+    assert rec["contract_hash"] != contract_record(contract("same_day_close"))["contract_hash"]

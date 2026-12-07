@@ -169,3 +169,18 @@ covers routine decisions (at the signal session close, or `min_lead` before it
 for `same_day_close`). `check_fill(...)` rejects explicitly requested fills at
 or before the decision, same-day closes without the lead, and
 `next_session_close` fills on the signal bar itself.
+
+## Execution-Price & Return-Contract Validator (Task 6.7)
+
+`macrosignal.backtest.contract.validate_execution_inputs(contract, metadata,
+execution_prices, research_returns, resolver)` runs before a simulation and
+collects every mismatch into one `ContractValidationError`: asset return
+conventions and research return series that differ from the contract's
+research spec; providers whose declared adjustment cannot supply
+dividend-inclusive research returns; execution prices whose field /
+adjustment differ from the contract (including mixed adjusted / unadjusted
+values for one asset), whose provider or currency differ from the asset
+metadata, that are not stamped exactly at the session open (open fills) or
+close (close fills, early closes included), or that are duplicated.
+`contract_record(contract)` is the hashed JSON record of the chosen contract
+stored in the backtest manifest.
