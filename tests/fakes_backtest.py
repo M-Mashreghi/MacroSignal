@@ -132,3 +132,76 @@ def universe_fn(metadata: dict[str, AssetMetadata] | None = None):  # type: igno
         return TradableUniverse(date=d, assets=tuple(assets), excluded=excluded)
 
     return resolve
+
+
+def synthetic_components(ctx):  # type: ignore[no-untyped-def]
+    """Deterministic component scores from returns visible at the decision.
+
+    Regime: risk-on (+1 SPY / -1 TLT) when SPY's trailing 20-session return is
+    positive, else the reverse.  Surprise: a constant +0.5 tilt to GLD.  Trend:
+    sign of each asset's trailing 60-session return.  Inputs are stamped at the
+    close of the latest visible session.
+    """
+    from macrosignal.backtest.ablation import ComponentInputs
+    from macrosignal.backtest.gate import GateInput
+    from macrosignal.signals.regime_score import RegimeAssetScore
+    from macrosignal.signals.surprise_score import SurpriseAssetScore
+    from macrosignal.signals.trend import TrendSignal, TrendStatus
+
+    t = ctx.decision_time
+    spy = sorted(ctx.visible_returns("SPY").items())
+    momentum = float(np.prod([1 + r for _, r in spy[-20:]]) - 1) if spy else 0.0
+    on = 1.0 if momentum > 0 else -1.0
+    regime = {
+        a: RegimeAssetScore(
+            as_of=t,
+            asset_id=a,
+            score=s,
+            raw_score=s,
+            confidence_weight=1.0,
+            decomposition={"risk_on": s},
+            map_id="syn",
+            regime_fit_id="syn_fit",
+        )
+        for a, s in {"SPY": on, "TLT": -on, "GLD": 0.0}.items()
+    }
+    surprise = {
+        "GLD": SurpriseAssetScore(
+            as_of=t,
+            asset_id="GLD",
+            mode="forecast_error",
+            label="forecast_error",
+            score=0.5,
+            contributions=(),
+            missing_factors=(),
+            map_id="syn",
+        )
+    }
+    trend = {}
+    for a in ("SPY", "TLT", "GLD"):
+        hist = sorted(ctx.visible_returns(a).items())[-60:]
+        if len(hist) < 60:
+            trend[a] = TrendSignal(
+                asset_id=a,
+                decision_session=ctx.timeline.signal_session,
+                status=TrendStatus.MISSING,
+                lookback_days=60,
+            )
+            continue
+        tr = float(np.prod([1 + r for _, r in hist]) - 1)
+        trend[a] = TrendSignal(
+            asset_id=a,
+            decision_session=ctx.timeline.signal_session,
+            status=TrendStatus.OK,
+            direction=1 if tr > 0 else -1,
+            trailing_return=tr,
+            n_returns=60,
+            lookback_days=60,
+        )
+    last = spy[-1][0] if spy else None
+    inputs = (
+        (GateInput(source="market", feature="SPY momentum", available_at=CAL.session_close(last)),)
+        if last
+        else ()
+    )
+    return ComponentInputs(regime=regime, surprise=surprise, trend=trend, inputs=inputs)

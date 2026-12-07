@@ -84,6 +84,20 @@ class DecisionContext:
         t = self.decision_time
         return {d: r for d, r in series.as_dict().items() if self._resolver.close_time(d) <= t}
 
+    def visible_series(self) -> dict[str, AssetReturnSeries]:
+        """Return series truncated to sessions closed by the decision time."""
+        t = self.decision_time
+        return {
+            a: s.model_copy(
+                update={
+                    "returns": tuple(
+                        r for r in s.returns if self._resolver.close_time(r.session) <= t
+                    )
+                }
+            )
+            for a, s in self._returns.items()
+        }
+
 
 class StrategyDecision(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, arbitrary_types_allowed=True)

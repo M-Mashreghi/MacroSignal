@@ -232,3 +232,19 @@ value) feeds the cost model, giving gross and per-scenario net returns and
 NAVs. The first session has no holding period (start all cash). Cash series,
 research specs and the contract must agree; `next_session_open` is refused
 because it needs open-to-close returns.
+
+## Benchmark & Ablation Suite (Task 6.11)
+
+`macrosignal.backtest.ablation.standard_suite(provider, weights, static,
+cash)` builds the comparison set: benchmarks `equal_weight`, `static` and
+`vol_target` (static allocation scaled to an ex-ante volatility target using
+covariance from returns visible at the decision), the combined
+`signal_full` long / flat strategy, and ablations `no_regime`, `no_surprise`,
+`no_trend`, `regime_only` and `surprise_only` (component weights set to zero).
+Component scores come from a `ComponentProvider(ctx)` that also returns the
+stamped inputs for the gate. `run_suite(simulator, members, start, end)` runs
+every member through one `Simulator`, so chronology, preset, universe, cash,
+constraints and cost scenarios are identical (a chronology mismatch raises),
+and returns standardized `SuiteRow` summaries (sessions, rebalances, mean
+turnover, gross / net final NAV, total cost per scenario) and a long-format
+daily return table (`session, strategy, gross, net_<scenario>`).
