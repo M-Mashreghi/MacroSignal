@@ -1,4 +1,4 @@
-"""Walk-forward fitting / prediction engine (expanding windows).
+"""Walk-forward fitting / prediction engines (expanding and rolling windows).
 
 The engine walks a :class:`SplitPlan` fold by fold.  For each fold it
 
@@ -14,6 +14,17 @@ holding only rows whose ``available_at`` is inside the allowed bounds - rows
 after the fit cutoff (for fitting) or after the decision time (for prediction)
 are simply not in the view, and asking a view for a later time raises
 :class:`FutureAccessError`.
+
+:class:`RollingWalkForwardEngine` (Task 6.4) runs ``rolling`` plans: every fit
+uses a fixed-length window ending at its cutoff - the fold's training window
+for the validation fit, and the same length shifted to end at ``fit_cutoff``
+for the test refit.  Rows older than the window start are dropped
+deterministically (counted in ``n_rows_dropped_before_window``) and rows after
+the cutoff are never visible.
+
+The refit schedule is explicit: :meth:`WalkForwardEngine.refit_schedule`
+lists every ``(fit_id, window start, window end, cutoff)`` before anything is
+fitted.
 
 Every fit is recorded as a :class:`FitRecord` (fit id, fold, segment, window
 type, window bounds, cutoff, number of rows) and every prediction as a
@@ -155,6 +166,27 @@ class WalkForwardEngine(Generic[M]):
     def _window_start(self, fold: ChronoSplit, fit_end: date) -> date:
         return fold.train.start
 
+    def refit_schedule(self) -> list[tuple[str, date, date, datetime]]:
+        out: list[tuple[str, date, date, datetime]] = []
+        for fold in self.plan.folds:
+            ends: list[tuple[Segment, date]] = []
+            if fold.validation is not None:
+                ends.append(("validation", fold.train.end))
+            ends.append(("test", fold.fit_cutoff))
+            for segment, end in ends:
+                out.append(
+                    (
+                        self._fit_id(fold, segment, end),
+                        self._window_start(fold, end),
+                        end,
+                        self.resolver.close_time(end),
+                    )
+                )
+        return out
+
+    def _fit_id(self, fold: ChronoSplit, segment: Segment, fit_end: date) -> str:
+        return f"{self.prefix}-f{fold.fold:03d}-{segment}-{fit_end:%Y%m%d}"
+
     def _fit(
         self, rows: Sequence[TimedRow], fold: ChronoSplit, segment: Segment, fit_end: date
     ) -> tuple[Any, FitRecord]:
@@ -163,7 +195,7 @@ class WalkForwardEngine(Generic[M]):
         start = self.resolver.open_time(start_day).replace(hour=0, minute=0)
         view = HistoryView(rows, cutoff, start)
         dropped = sum(1 for r in rows if r.available_at < start)
-        fit_id = f"{self.prefix}-f{fold.fold:03d}-{segment}-{fit_end:%Y%m%d}"
+        fit_id = self._fit_id(fold, segment, fit_end)
         model = self.fit(view, cutoff, fit_id)
         record = FitRecord(
             fit_id=fit_id,
@@ -223,3 +255,13 @@ class WalkForwardEngine(Generic[M]):
         return WalkForwardResult(
             plan_hash=self.plan.plan_hash, fits=tuple(fits), predictions=tuple(preds)
         )
+
+
+class RollingWalkForwardEngine(WalkForwardEngine[M]):
+    """Fixed-length training windows ending at each allowed refit time."""
+
+    window: Literal["expanding", "rolling"] = "rolling"
+
+    def _window_start(self, fold: ChronoSplit, fit_end: date) -> date:
+        length = fold.train.end - fold.train.start
+        return self.resolver.session_on_or_after(fit_end - length)

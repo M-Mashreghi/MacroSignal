@@ -126,3 +126,15 @@ session close) and raises `FutureAccessError` if asked for later data.
 `FitRecord` stores the fit id, fold, segment, window bounds, cutoff and row
 count; `PredictionRecord` stores the fit id and cutoff each prediction used;
 `WalkForwardResult.result_hash` makes runs comparable.
+
+## Rolling Walk-Forward Engine (Task 6.4)
+
+`RollingWalkForwardEngine` runs `rolling` split plans with the same contract
+as the expanding engine, but every fit uses a fixed-length window that ends at
+its cutoff: the fold's training window for the validation fit, and the same
+length shifted to end at `fit_cutoff` for the test refit (start snapped to the
+next session). Rows older than the window start are dropped deterministically
+and counted in `FitRecord.n_rows_dropped_before_window`; rows after the cutoff
+are never visible; input order does not matter. `refit_schedule()` lists every
+`(fit_id, window start, window end, cutoff)` before fitting, and each engine
+refuses a plan of the other window type.
