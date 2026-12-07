@@ -1,0 +1,136 @@
+{
+  "current_version": 1,
+  "versions": {
+    "1": {
+      "daily_returns_hash": "sha256:6b27f34bf4d61c39d1faf7380486117750c6f9251142c9eea2a521b21a78b1be",
+      "strategies": {
+        "equal_weight": {
+          "final_nav_gross": 1.157207373,
+          "final_nav_net": {
+            "base": 1.1554694309,
+            "stressed": 1.1520001026
+          },
+          "mean_turnover": 0.0144498736,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0015030705,
+            "stressed": 0.0045092114
+          }
+        },
+        "no_regime": {
+          "final_nav_gross": 1.0381922481,
+          "final_nav_net": {
+            "base": 1.0304243514,
+            "stressed": 1.0150563321
+          },
+          "mean_turnover": 0.0722044135,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0075058374,
+            "stressed": 0.0225175122
+          }
+        },
+        "no_surprise": {
+          "final_nav_gross": 1.1221937033,
+          "final_nav_net": {
+            "base": 1.1095096967,
+            "stressed": 1.0845559301
+          },
+          "mean_turnover": 0.1092792828,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.011355185,
+            "stressed": 0.0340655551
+          }
+        },
+        "no_trend": {
+          "final_nav_gross": 1.1256829847,
+          "final_nav_net": {
+            "base": 1.1151779313,
+            "stressed": 1.0944489736
+          },
+          "mean_turnover": 0.090136011,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0093700942,
+            "stressed": 0.0281102825
+          }
+        },
+        "regime_only": {
+          "final_nav_gross": 1.1058536458,
+          "final_nav_net": {
+            "base": 1.0957621925,
+            "stressed": 1.0758432434
+          },
+          "mean_turnover": 0.0881308068,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.009165712,
+            "stressed": 0.027497136
+          }
+        },
+        "signal_full": {
+          "final_nav_gross": 1.1184317958,
+          "final_nav_net": {
+            "base": 1.1056379255,
+            "stressed": 1.0804734878
+          },
+          "mean_turnover": 0.1106045771,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0114928772,
+            "stressed": 0.0344786316
+          }
+        },
+        "static": {
+          "final_nav_gross": 1.1169079072,
+          "final_nav_net": {
+            "base": 1.115678883,
+            "stressed": 1.1132240366
+          },
+          "mean_turnover": 0.0105851845,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0011005819,
+            "stressed": 0.0033017458
+          }
+        },
+        "surprise_only": {
+          "final_nav_gross": 1.0352078273,
+          "final_nav_net": {
+            "base": 1.0348541924,
+            "stressed": 1.0341471597
+          },
+          "mean_turnover": 0.003285055,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0003416126,
+            "stressed": 0.0010248377
+          }
+        },
+        "vol_target": {
+          "final_nav_gross": 1.1136641548,
+          "final_nav_net": {
+            "base": 1.1121341537,
+            "stressed": 1.1090795852
+          },
+          "mean_turnover": 0.0132178691,
+          "n_rebalances": 104,
+          "n_sessions": 501,
+          "total_cost": {
+            "base": 0.0013734796,
+            "stressed": 0.0041204389
+          }
+        }
+      }
+    }
+  }
+}

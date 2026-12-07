@@ -263,3 +263,20 @@ table. Tables (`summary.json`, `daily_returns.csv`, `decisions.json`,
 `rebalances.json`) carry `run_id` on every row, so each figure or table traces
 to one run. The artifact registry refuses to overwrite a completed run with
 different content (`ImmutableArtifactError`); identical re-writes are no-ops.
+
+## Deterministic Backtest Regression Fixture (Task 6.13)
+
+`macrosignal.backtest.regression.run_regression_scenario()` runs a frozen,
+fully synthetic end-to-end backtest (`macrosignal.backtest.synthetic`: seeded
+price paths for SPY/TLT/GLD-like assets, GLD listing mid-sample; 2022-2023,
+weekly rebalance, `next_session_close`, base / stressed costs, the full
+benchmark + signal + ablation suite). `fingerprint()` reduces it to final
+NAVs (gross and net), costs, turnover and rebalance counts rounded to 10
+decimals plus a hash of the rounded daily return table. The expected values
+live in `tests/regression/fixtures/backtest_regression.json` under
+`BACKTEST_FIXTURE_VERSION`; `tests/regression/test_backtest_regression.py`
+fails on any drift. To record an intended change, bump the version and run
+`python -m macrosignal.backtest.regression --write
+tests/regression/fixtures/backtest_regression.json`; the writer refuses to
+change the fingerprint of an existing version, and old versions stay in the
+file as history.
