@@ -138,3 +138,17 @@ and counted in `FitRecord.n_rows_dropped_before_window`; rows after the cutoff
 are never visible; input order does not matter. `refit_schedule()` lists every
 `(fit_id, window start, window end, cutoff)` before fitting, and each engine
 refuses a plan of the other window type.
+
+## Availability Gate Implementation (Task 6.5)
+
+`macrosignal.backtest.gate.AvailabilityGate.check(decision_time, inputs)`
+enforces `max(available_at) <= decision_time` over every `GateInput` a
+decision uses. Adapters convert macro observations
+(`inputs_from_observations`), as-of feature cells (`inputs_from_cells`),
+expectations (`inputs_from_expectations`) and regime states
+(`inputs_from_regimes`, which uses `max(as_of, fit_cutoff)` and always blocks
+diagnostic / smoothed states). Any violation raises `AvailabilityGateError`
+naming every offending source, feature, `available_at` and the decision time;
+the run stops. Passed checks append a `GateRecord` (inputs counted, latest
+availability and the input that set it) for the audit trail. The gate has no
+disable switch; the simulator (Task 6.10) calls it for every decision.
