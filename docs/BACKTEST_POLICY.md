@@ -248,3 +248,18 @@ constraints and cost scenarios are identical (a chronology mismatch raises),
 and returns standardized `SuiteRow` summaries (sessions, rebalances, mean
 turnover, gross / net final NAV, total cost per scenario) and a long-format
 daily return table (`session, strategy, gross, net_<scenario>`).
+
+## Backtest Run Manifest & Artifact Writer (Task 6.12)
+
+`macrosignal.backtest.manifest.write_backtest(registry, run, suite, contract=,
+costs=, search_registry=, created_at=, split_plan=, fits=)` writes one
+`backtest` artifact whose id is the `ResearchRun.run_id`. `manifest.json`
+records the full run (snapshot id, protocol id / version, embedded configs and
+hashes, seed, code commit), the search registry record (which must match the
+run's `search_registry_id`), the split plan with its hash, model fit ids and
+cutoffs, the hashed execution contract, the cost scenarios, per-strategy
+decision / rebalance / gate counts and the hash and row count of every result
+table. Tables (`summary.json`, `daily_returns.csv`, `decisions.json`,
+`rebalances.json`) carry `run_id` on every row, so each figure or table traces
+to one run. The artifact registry refuses to overwrite a completed run with
+different content (`ImmutableArtifactError`); identical re-writes are no-ops.
