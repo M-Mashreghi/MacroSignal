@@ -46,3 +46,18 @@ Include:
 - time spent in regime,
 - transitions,
 - sample size.
+
+## Metrics Suite (Task 7.1)
+
+`macrosignal.evaluation.metrics.compute_metrics(returns, risk_free)` computes
+total return, geometric CAGR, annualized volatility, Sharpe and Sortino on
+excess returns over the given risk-free series, max drawdown, Calmar and hit
+rate (252 periods per year by default; undefined ratios are `None`, never
+infinite). A session without a risk-free value raises - zero is never assumed.
+`strategy_metrics(result, risk_free_series, RiskFreeSpec)` evaluates a
+`SimulationResult` over its holding periods (the first simulated session has
+no holding period and is excluded), refuses a risk-free series whose mode or
+series id differs from the declared spec, and reports gross and every net
+cost scenario separately plus `TradingMetrics` (rebalance count, mean turnover
+per rebalance, annual turnover, mean / max gross exposure, mean net exposure
+and mean cash weight).

@@ -106,11 +106,11 @@ Update only after verification.
 - [x] **Task 6.10** — Portfolio Execution Simulator with Cash — Commit: `9f9eda3` — GitHub: `pushed`
 - [x] **Task 6.11** — Benchmark & Strategy Ablation Backtests — Commit: `5cb3c0b` — GitHub: `pushed`
 - [x] **Task 6.12** — Backtest Run Manifest & Artifact Writer — Commit: `a3dbd9e` — GitHub: `pushed`
-- [x] **Task 6.13** — Deterministic Backtest Regression Fixture — Commit: `pending` — GitHub: `pending`
+- [x] **Task 6.13** — Deterministic Backtest Regression Fixture — Commit: `10f3623` — GitHub: `pushed`
 
 ## Phase 7 — Evaluation, Robustness & Research Statistics
 
-- [ ] **Task 7.1** — Performance Metrics Suite with Explicit Risk-Free Policy — Commit: `—` — GitHub: `—`
+- [x] **Task 7.1** — Performance Metrics Suite with Explicit Risk-Free Policy — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 7.2** — Drawdown, Tail Risk & Exposure Analytics — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.3** — Regime-Conditioned Performance Attribution — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.4** — Signal Component Attribution — Commit: `—` — GitHub: `—`
