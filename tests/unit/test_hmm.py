@@ -66,11 +66,23 @@ def test_smoothed_are_diagnostic_and_future_informed() -> None:
             "decision_times": tuple(x for x in FRAME.decision_times if x <= t),
         }
     )
-    s_full = next(s for s in smoothed if s.as_of == FRAME.decision_times[140])
-    s_trunc = next(
-        s for s in fit.smoothed_diagnostics(truncated) if s.as_of == FRAME.decision_times[140]
-    )
-    assert s_full.raw_probabilities != s_trunc.raw_probabilities  # smoothing uses later data
+    # Smoothing uses later data: over the window before t, the full-sample smoothed
+    # probabilities must differ from the truncated ones on at least one date. (A single
+    # date can saturate at 1.0 in float64 on some BLAS builds, so compare the window
+    # with a relative tolerance that also sees changes in tiny tail probabilities.)
+    window = set(FRAME.decision_times[120:151])
+    full = {s.as_of: s.raw_probabilities for s in smoothed if s.as_of in window}
+    trunc = {
+        s.as_of: s.raw_probabilities
+        for s in fit.smoothed_diagnostics(truncated)
+        if s.as_of in window
+    }
+    assert full.keys() == trunc.keys()
+
+    def rel(a: float, b: float) -> float:
+        return abs(a - b) / max(abs(a), abs(b), 1e-300)
+
+    assert max(rel(full[d][k], trunc[d][k]) for d in full for k in full[d]) > 1e-6
 
 
 def test_candidates_and_bic() -> None:
