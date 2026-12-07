@@ -184,3 +184,16 @@ metadata, that are not stamped exactly at the session open (open fills) or
 close (close fills, early closes included), or that are duplicated.
 `contract_record(contract)` is the hashed JSON record of the chosen contract
 stored in the backtest manifest.
+
+## Transaction Costs & Slippage (Task 6.8)
+
+`macrosignal.backtest.costs.CostScenario` charges basis points of absolute
+traded notional (weight change as a fraction of portfolio value) per asset:
+`commission_bps + half_spread_bps + slippage_bps`, with optional per-asset
+overrides; cash movements are free. `CostModel` requires `base` and
+`stressed` scenarios (stressed never cheaper) and
+`CostModel.from_config(CostSpec)` maps `costs.base_bps` / `costs.stressed_bps`.
+`gross_and_net(gross, traded, model)` returns, per session, the gross return,
+traded notional, each scenario's cost and a separate net return per scenario
+(`net = gross - cost`, costs of trades at the close of `d` charged to `d`), so
+gross results are never overwritten by net ones.
