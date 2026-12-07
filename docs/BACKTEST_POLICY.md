@@ -111,3 +111,18 @@ start so month arithmetic never drifts. The first training window must hold at
 least `minimum_train_years` and `min_train_sessions` sessions (`SplitError`
 otherwise). `SplitPlan.to_record()` gives the JSON definition plus its
 `plan_hash` for the run manifest. Random splits are not offered.
+
+## Expanding Walk-Forward Engine (Task 6.3)
+
+`macrosignal.backtest.walk_forward.WalkForwardEngine(plan, resolver, fit,
+predict)` walks an expanding `SplitPlan`: per fold it fits on the training
+window and predicts each validation session, then refits on training +
+validation (`fit_cutoff`) and predicts each test session. Refits happen only at
+these fold boundaries, at the close of the last session of the fit window.
+Inputs are `TimedRow(available_at, payload)`; the callables receive a
+`HistoryView` that contains only rows available inside the allowed bounds
+(fit: window start .. cutoff; predict: up to the decision time, by default the
+session close) and raises `FutureAccessError` if asked for later data.
+`FitRecord` stores the fit id, fold, segment, window bounds, cutoff and row
+count; `PredictionRecord` stores the fit id and cutoff each prediction used;
+`WalkForwardResult.result_hash` makes runs comparable.
