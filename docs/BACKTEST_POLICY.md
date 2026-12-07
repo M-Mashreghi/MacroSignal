@@ -85,3 +85,15 @@ Use `PERFORMANCE_STATISTICS.md`.
 Every tried configuration is recorded.
 
 No "best Sharpe" without search-context disclosure.
+
+## Session Resolver (Task 6.1)
+
+`macrosignal.backtest.sessions.SessionResolver(UsTradingCalendar())` is the
+only source of trading sessions in a backtest; it refuses any other calendar
+type (`CalendarKindError`), so macro release calendars (BLS, BEA, FOMC) stay
+separate from the market calendar. It rolls dates over weekends / holidays
+(`session_on_or_after`, `session_on_or_before`), moves between sessions
+(`next_session`, `previous_session`, `offset`) and resolves instants in
+exchange time: `last_closed_session(t)` (latest session whose close is at or
+before `t`), `first_open_after(t)` and `first_close_after(t)` (first session
+whose open / close is strictly after `t`). Early closes (13:00 ET) are honoured.

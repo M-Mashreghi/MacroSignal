@@ -90,11 +90,11 @@ Update only after verification.
 - [x] **Task 5.10** — Long / Flat Signal Portfolio — Commit: `8242c9d` — GitHub: `pushed`
 - [x] **Task 5.11** — Volatility-Targeted Portfolio — Commit: `95ce1d1` — GitHub: `pushed`
 - [x] **Task 5.12** — Risk-Parity Portfolio — Commit: `0470736` — GitHub: `pushed`
-- [x] **Task 5.13** — Constrained Mean-Variance & Unified Weight Validator — Commit: `pending` — GitHub: `pending`
+- [x] **Task 5.13** — Constrained Mean-Variance & Unified Weight Validator — Commit: `1f4a53f` — GitHub: `pushed`
 
 ## Phase 6 — Walk-Forward Backtesting & Execution Simulation
 
-- [ ] **Task 6.1** — U.S. Trading Calendar & Session Resolver — Commit: `—` — GitHub: `—`
+- [x] **Task 6.1** — U.S. Trading Calendar & Session Resolver — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 6.2** — Chronological Split Utilities — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.3** — Expanding-Window Walk-Forward Engine — Commit: `—` — GitHub: `—`
 - [ ] **Task 6.4** — Rolling-Window Walk-Forward Engine — Commit: `—` — GitHub: `—`
