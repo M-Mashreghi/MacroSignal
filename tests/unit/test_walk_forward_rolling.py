@@ -44,8 +44,10 @@ def test_fixed_length_windows_and_bounds() -> None:
         assert f.window == "rolling" and R.is_session(f.train_start)
         assert f.n_rows == len(R.sessions(f.train_start, f.train_end))
         assert f.n_rows_dropped_before_window == DAYS.index(f.train_start)
-    starts = [f.train_start for f in res.fits]
-    assert starts == sorted(starts) and starts[0] > date(2015, 1, 1)
+    for segment in ("validation", "test"):
+        starts = [f.train_start for f in res.fits if f.segment == segment]
+        assert starts == sorted(starts) and len(set(starts)) == len(starts)
+    assert res.fits[0].train_start > date(2015, 1, 1)
     # Test refits shift the window forward by the validation length.
     v, t = res.fits[0], res.fits[1]
     assert v.segment == "validation" and t.segment == "test"
