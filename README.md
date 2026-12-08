@@ -246,6 +246,10 @@ macrosignal validate              # repository integrity checks
 `MACROSIGNAL_FRED_API_KEY`; without it the command stops with a clear message. See
 [docs/CLI.md](docs/CLI.md) and [docs/DASHBOARD.md](docs/DASHBOARD.md).
 
+Before tagging a release follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) (secrets,
+data licensing, assets, clean-clone demo, screenshots/results, tag instructions).  The project has
+no `LICENSE` file yet: choosing one is an open decision for the owner.
+
 ## Configuration
 
 Committed research configs live in `configs/research/*.yaml`. Each declares a

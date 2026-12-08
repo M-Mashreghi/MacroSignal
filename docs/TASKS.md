@@ -134,5 +134,5 @@ Update only after verification.
 - [x] **Task 8.7** — Portfolio / Backtest / Drawdown Dashboard — Commit: `cc8ab8f` — GitHub: `pushed`
 - [x] **Task 8.8** — Historical Decision Audit Trail — Commit: `52c79d6` — GitHub: `pushed`
 - [x] **Task 8.9** — Typer CLI & One-Command Practical Demo — Commit: `25122ec` — GitHub: `pushed`
-- [x] **Task 8.10** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 8.11** — Secrets, Data Licensing & Portfolio Release Checklist — Commit: `—` — GitHub: `—`
+- [x] **Task 8.10** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `7be583a` — GitHub: `pushed`
+- [x] **Task 8.11** — Secrets, Data Licensing & Portfolio Release Checklist — Commit: `pending` — GitHub: `pending`

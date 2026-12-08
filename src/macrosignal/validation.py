@@ -322,6 +322,108 @@ def check_contamination(root: Path) -> list[Issue]:
     return issues
 
 
+#: Header columns of the consensus import schema (see ``macrosignal.surprises.consensus_csv``).
+CONSENSUS_COLUMNS = frozenset(
+    {
+        "release_id",
+        "reference_period",
+        "expected_value",
+        "forecast_created_at",
+        "available_at",
+        "expectation_source",
+        "expectation_type",
+    }
+)
+CONSENSUS_ALLOWED_DIRS = ("examples/", "tests/fixtures/")
+MAX_FIXTURE_CONSENSUS_ROWS = 50
+MAX_TRACKED_BYTES = 1_048_576
+ASSET_SUFFIXES = frozenset(
+    {
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".svg",
+        ".ico",
+        ".webp",
+        ".ttf",
+        ".otf",
+        ".woff",
+        ".woff2",
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".parquet",
+        ".feather",
+        ".h5",
+        ".hdf5",
+        ".pkl",
+        ".pickle",
+        ".zip",
+        ".gz",
+        ".db",
+        ".sqlite",
+        ".mp4",
+    }
+)
+ASSET_REGISTER = "docs/ASSET_LICENSES.md"
+
+
+def check_release_hygiene(root: Path) -> list[Issue]:
+    """No generated/raw data, proprietary consensus history, oversized or unlicensed assets."""
+    issues: list[Issue] = []
+    tracked = tracked_files(root)
+    files = tracked if tracked is not None else _candidate_files(root)
+    if tracked is not None:
+        for rel in tracked:
+            if rel.split("/", 1)[0] in {"data", "reports"} and not rel.endswith(".gitkeep"):
+                issues.append(Issue("release", f"generated / raw data is tracked: {rel}"))
+    register = root / ASSET_REGISTER
+    registered = register.read_text(encoding="utf-8") if register.exists() else ""
+    for rel in files:
+        path = root / rel
+        if not path.is_file():
+            continue
+        if path.stat().st_size > MAX_TRACKED_BYTES:
+            issues.append(Issue("release", f"tracked file larger than 1 MiB: {rel}"))
+        suffix = PurePosixPath(rel).suffix.lower()
+        if suffix in ASSET_SUFFIXES and f"`{rel}`" not in registered:
+            issues.append(
+                Issue(
+                    "release",
+                    f"binary / media asset without a licence entry in {ASSET_REGISTER}: {rel}",
+                )
+            )
+        if suffix == ".csv":
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeDecodeError):
+                continue
+            header = {c.strip().lower() for c in (lines[0].split(",") if lines else [])}
+            if CONSENSUS_COLUMNS <= header:
+                if not rel.startswith(CONSENSUS_ALLOWED_DIRS):
+                    issues.append(
+                        Issue("release", f"consensus-schema data outside examples/fixtures: {rel}")
+                    )
+                elif len(lines) - 1 > MAX_FIXTURE_CONSENSUS_ROWS:
+                    issues.append(
+                        Issue(
+                            "release",
+                            f"consensus fixture {rel} has {len(lines) - 1} rows; only small "
+                            "synthetic templates may be committed",
+                        )
+                    )
+    if not any((root / n).exists() for n in ("LICENSE", "LICENSE.md", "LICENSE.txt")):
+        issues.append(
+            Issue(
+                "release",
+                "no LICENSE file: the owner must choose a licence before a public release",
+                "warning",
+            )
+        )
+    return issues
+
+
 CHECKS: tuple[Callable[[Path], list[Issue]], ...] = (
     check_required_files,
     check_tasks,
@@ -329,6 +431,7 @@ CHECKS: tuple[Callable[[Path], list[Issue]], ...] = (
     check_config_schemas,
     check_secrets,
     check_contamination,
+    check_release_hygiene,
 )
 
 

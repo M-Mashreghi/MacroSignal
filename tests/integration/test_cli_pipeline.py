@@ -8,8 +8,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
+from fakes_dashboard import app_test
 from macrosignal.artifacts import ArtifactRegistry
 from macrosignal.cli import app
+from macrosignal.dashboard.app import PAGES
 from macrosignal.dashboard.store import RunStore
 from macrosignal.data.build import build_fred_data
 from macrosignal.data.fred import MissingCredentialError
@@ -54,6 +56,9 @@ def test_stage_sequence_builds_traceable_run(workspace: Path) -> None:
     assert meta["run_id"] == runs[0].run_id and meta["search_summary"]["n_variants"] == 6
     # every artifact in the registry verifies
     assert all(reg.verify(r.artifact_id) for r in reg.records())
+    # every dashboard page renders the demo run without an exception
+    for page in PAGES:
+        assert not app_test(workspace, page).exception, page
 
 
 def test_fred_build_fails_clearly_without_key(workspace: Path) -> None:
