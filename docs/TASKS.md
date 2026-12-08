@@ -129,8 +129,8 @@ Update only after verification.
 - [x] **Task 8.2** — Macro Snapshot & Ragged-Edge Freshness Dashboard — Commit: `2177505` — GitHub: `pushed`
 - [x] **Task 8.3** — Release / Expectation / Surprise Dashboard — Commit: `b9b95a5` — GitHub: `pushed`
 - [x] **Task 8.4** — Yield Curve & Macro Transformation Dashboard — Commit: `50fe70f` — GitHub: `pushed`
-- [x] **Task 8.5** — Regime Timeline, State Alignment & Transition Dashboard — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 8.6** — Cross-Asset Event Study Dashboard — Commit: `—` — GitHub: `—`
+- [x] **Task 8.5** — Regime Timeline, State Alignment & Transition Dashboard — Commit: `70eb094` — GitHub: `pushed`
+- [x] **Task 8.6** — Cross-Asset Event Study Dashboard — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 8.7** — Portfolio / Backtest / Drawdown Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.8** — Historical Decision Audit Trail — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.9** — Typer CLI & One-Command Practical Demo — Commit: `—` — GitHub: `—`

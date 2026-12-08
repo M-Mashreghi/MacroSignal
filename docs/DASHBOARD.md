@@ -90,3 +90,21 @@ states only (a live row with a later fit cutoff or a smoothed probability type i
 transition matrix, state diagnostics, the mapping of a selected refit with a warning for
 ambiguous / low-confidence / non-ok mappings, and smoothed probabilities in a separate section under
 an "EX-POST ONLY" banner.
+
+## Cross-asset event study (task 8.6)
+
+Panels written by `event_view` when the run is built (the page only filters them):
+
+* `event_meta` (`meta_row(...)`): market-data frequency (`daily` / `intraday`), price convention, CI
+  level, minimum sample, bootstrap draws, seed and contamination policy;
+* `event_windows` (`window_rows(windows, events)`): release id and family, event timestamp and its
+  precision, release stage, surprise z and bucket, regime, contamination flag, asset, window, price
+  field, status, sessions and return.  Only daily windows are accepted;
+* `event_stats` (`stats_rows(rows, settings)`): `event_study` group statistics per asset and window,
+  grouped by release family, surprise bucket and regime: sample size, contaminated events excluded,
+  mean, median, std, bootstrap CI and small-sample flag (no CI below the minimum sample).
+
+The *Event study* page filters by release family, surprise bucket, regime, asset and window, shows
+the stored statistics with a small-sample warning and the filtered events with the number flagged as
+overlapping / contaminated.  The intraday section is blocked unless `event_meta` declares intraday
+market data.
