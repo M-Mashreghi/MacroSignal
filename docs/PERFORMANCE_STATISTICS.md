@@ -141,3 +141,16 @@ Sharpe, max drawdown and share of the total log return. It records the spec
 hash and flags `concentrated` results when one calendar year or crisis
 episode contributes more than half of a positive total, alongside the
 annualized return excluding the best year.
+
+## Asset-Universe Ablation (Task 7.8)
+
+`macrosignal.evaluation.universe_ablation.ablated_universe(base, removed)`
+derives, on every session, the lifecycle-aware tradable universe minus the
+removed assets (excluded with the new `ExclusionReason.ABLATED`); every other
+asset keeps its real tradable window, so nothing is backfilled.
+`universe_ablation(make_simulator, base_universe, groups, members, start,
+end, risk_free)` re-runs each strategy with one asset group removed at a time
+on otherwise identical settings and reports annualized return, Sharpe and
+final NAV against the full-universe run, flagging
+`single_asset_dependence` when removing one group flips a positive return
+negative or cuts it by more than half.

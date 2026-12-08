@@ -32,6 +32,8 @@ class ExclusionReason(StrEnum):
     BEFORE_INCEPTION = "before_inception"
     AFTER_LAST_TRADABLE = "after_last_tradable"
     OUTSIDE_COVERAGE = "outside_coverage"
+    #: Removed on purpose by an asset-universe ablation (Task 7.8).
+    ABLATED = "ablated"
 
 
 class TradableUniverse(BaseModel):
