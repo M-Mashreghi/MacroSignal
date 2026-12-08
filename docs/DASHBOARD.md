@@ -52,3 +52,22 @@ surprise.  A row whose label does not match its expectation type, whose expectat
 at or after the release, or whose missing record carries a value is refused.  Records with status
 `missing_expectation` / `missing_actual` are listed in a *Missing / unmatched expectations* table
 with a warning; nothing is imputed.
+
+## Yield curve and macro transformations (task 8.4)
+
+Panels written by `curve_view`:
+
+* `yield_curve` (`curve_rows(batches, decision_times)`): per decision time, the latest nominal and
+  real Treasury curve points knowable then, with observation date, tenor, yield, `available_at`,
+  precision, a `late_day_only` flag and the raw snapshot id;
+* `curve_features` (`curve_feature_rows(sets, stale_after_days=4)`): levels, spreads, slope,
+  curvature and breakeven with units, observation date, availability, precision, age, stale flag,
+  inputs, input snapshot ids and feature version, plus explicit missing rows with their reason;
+* `transformations` (`transformation_rows(values)`): input series, transformation and formula,
+  units, seasonal adjustment, frequency, lag and feature version per derived macro feature; a
+  feature that mixes definitions is refused.
+
+The *Yield curve & transformations* page states that Treasury curves are stamped at the end of their
+observation day (`inferred_eod`) and so are first used by the first decision after that day's
+close, warns when the displayed points are late-day only, lists stale curve features and refuses any
+row whose `available_at` is after its decision time.

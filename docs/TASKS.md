@@ -127,8 +127,8 @@ Update only after verification.
 
 - [x] **Task 8.1** — Streamlit App Foundation & Run Selector — Commit: `a93ce7b` — GitHub: `pushed`
 - [x] **Task 8.2** — Macro Snapshot & Ragged-Edge Freshness Dashboard — Commit: `2177505` — GitHub: `pushed`
-- [x] **Task 8.3** — Release / Expectation / Surprise Dashboard — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 8.4** — Yield Curve & Macro Transformation Dashboard — Commit: `—` — GitHub: `—`
+- [x] **Task 8.3** — Release / Expectation / Surprise Dashboard — Commit: `b9b95a5` — GitHub: `pushed`
+- [x] **Task 8.4** — Yield Curve & Macro Transformation Dashboard — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 8.5** — Regime Timeline, State Alignment & Transition Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.6** — Cross-Asset Event Study Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.7** — Portfolio / Backtest / Drawdown Dashboard — Commit: `—` — GitHub: `—`
