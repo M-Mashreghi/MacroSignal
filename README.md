@@ -221,6 +221,31 @@ library, so CI runs the script before installing dependencies (config-schema
 validation is then reported as skipped) and again via `macrosignal validate`
 after installation.
 
+## Offline Demo (free-research mode)
+
+The whole pipeline runs offline on a deterministic **synthetic** dataset (no API keys, no
+downloads; results carry no economic meaning):
+
+```bash
+macrosignal demo          # data -> features -> regimes -> backtest -> report + dashboard bundle
+macrosignal dashboard     # read-only Streamlit view of the completed run
+```
+
+or stage by stage:
+
+```bash
+macrosignal data build            # synthetic raw snapshot (or --source fred --series CPIAUCSL)
+macrosignal features build        # weekly point-in-time ragged-edge feature frame
+macrosignal regimes fit           # yearly walk-forward HMM refits, aligned, filtered
+macrosignal backtest run          # ablation suite + backtest artifact
+macrosignal report build          # research report + dashboard bundle
+macrosignal validate              # repository integrity checks
+```
+
+`data build --source fred` fetches real FRED/ALFRED initial releases and needs
+`MACROSIGNAL_FRED_API_KEY`; without it the command stops with a clear message. See
+[docs/CLI.md](docs/CLI.md) and [docs/DASHBOARD.md](docs/DASHBOARD.md).
+
 ## Configuration
 
 Committed research configs live in `configs/research/*.yaml`. Each declares a

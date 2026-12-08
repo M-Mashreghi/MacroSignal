@@ -3175,7 +3175,7 @@ reproducibility, and practical usability.
 ---
 ### Task 8.9: Typer CLI & One-Command Practical Demo
 
-**Status:** `[ ]` Not Started  
+**Status:** `[x]` Completed\
 **Depends on:** `8.1, 8.8`
 
 **Purpose**  
@@ -3194,14 +3194,14 @@ reproducibility, and practical usability.
 - Confirm no unrelated files, secrets, or restricted raw data are staged.
 
 **Definition of Done**
-- [ ] Task-specific implementation exists.
-- [ ] Relevant automated validation passes.
-- [ ] PIT / chronology invariants pass where applicable.
-- [ ] Research provenance is preserved.
-- [ ] Documentation and task status are synchronized.
-- [ ] A dedicated `task(8.9): ...` commit exists.
-- [ ] Commit is pushed and upstream is verified when `origin` is configured.
-- [ ] Claude stops before the next task.
+- [x] Task-specific implementation exists.
+- [x] Relevant automated validation passes.
+- [x] PIT / chronology invariants pass where applicable.
+- [x] Research provenance is preserved.
+- [x] Documentation and task status are synchronized.
+- [x] A dedicated `task(8.9): ...` commit exists.
+- [x] Commit is pushed and upstream is verified when `origin` is configured.
+- [x] Claude stops before the next task.
 
 ---
 ### Task 8.10: GitHub Actions CI & Clean-Clone Reproduction
