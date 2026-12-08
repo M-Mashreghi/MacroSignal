@@ -61,6 +61,7 @@ class LoadedRun:
     def __init__(self, store: RunStore, summary: RunSummary) -> None:
         self._store = store
         self.summary = summary
+        self._parsed: dict[str, Any] = {}
 
     @property
     def run_id(self) -> str:
@@ -109,6 +110,14 @@ class LoadedRun:
         return self.bundle.panel_names() if self.bundle else []
 
     def panel(self, name: str) -> list[dict[str, Any]]:
+        """Parsed panel rows (cached; callers must treat them as read-only)."""
+        key = f"panel:{name}"
+        if key not in self._parsed:
+            self._parsed[key] = self._load_panel(name)
+        rows: list[dict[str, Any]] = self._parsed[key]
+        return rows
+
+    def _load_panel(self, name: str) -> list[dict[str, Any]]:
         raw = self.bundle_files.get(f"panels/{name}.json")
         if raw is None:
             return []
@@ -118,6 +127,13 @@ class LoadedRun:
         return rows
 
     def backtest_table(self, name: str) -> Any:
+        """Parsed backtest table (cached; callers must treat it as read-only)."""
+        key = f"table:{name}"
+        if key not in self._parsed:
+            self._parsed[key] = self._load_table(name)
+        return self._parsed[key]
+
+    def _load_table(self, name: str) -> Any:
         raw = self.backtest_files.get(f"tables/{name}")
         if raw is None:
             return None

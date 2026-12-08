@@ -1,0 +1,147 @@
+{
+  "versions": {
+    "1": {
+      "findings": {
+        "inconclusive": 1,
+        "negative": 0,
+        "null": 5,
+        "positive": 1
+      },
+      "n_variants": 6,
+      "panels": {
+        "decision_inputs": 1560,
+        "event_meta": 1,
+        "event_stats": 36,
+        "event_windows": 240,
+        "macro_snapshot": 504,
+        "portfolio_daily": 11322,
+        "regime_refits": 8,
+        "regime_states": 2,
+        "regime_transitions": 4,
+        "regimes": 201,
+        "releases": 144,
+        "search_registry": 1,
+        "universe": 2
+      },
+      "regime_occupancy": {
+        "growth_disinflation": 0.472637,
+        "slowdown_inflation": 0.527363
+      },
+      "regime_refits": [
+        "ok"
+      ],
+      "run_id": "run_a30be8d08a57ccb2ea38",
+      "selected_variant": "v-61ea4c49fa9a8a1d",
+      "strategies": {
+        "equal_weight": {
+          "final_nav_gross": 1.303159,
+          "final_nav_net": {
+            "base": 1.299835,
+            "stressed": 1.29321
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.002552,
+            "stressed": 0.007656
+          }
+        },
+        "no_regime": {
+          "final_nav_gross": 1.090312,
+          "final_nav_net": {
+            "base": 1.068938,
+            "stressed": 1.027423
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.019787,
+            "stressed": 0.059361
+          }
+        },
+        "no_surprise": {
+          "final_nav_gross": 1.105617,
+          "final_nav_net": {
+            "base": 1.076429,
+            "stressed": 1.020313
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.026765,
+            "stressed": 0.080295
+          }
+        },
+        "no_trend": {
+          "final_nav_gross": 1.205133,
+          "final_nav_net": {
+            "base": 1.178686,
+            "stressed": 1.127491
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.02221,
+            "stressed": 0.066631
+          }
+        },
+        "regime_only": {
+          "final_nav_gross": 1.187067,
+          "final_nav_net": {
+            "base": 1.161456,
+            "stressed": 1.111851
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.021828,
+            "stressed": 0.065483
+          }
+        },
+        "signal_full": {
+          "final_nav_gross": 1.087574,
+          "final_nav_net": {
+            "base": 1.058358,
+            "stressed": 1.002228
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.027236,
+            "stressed": 0.081707
+          }
+        },
+        "static": {
+          "final_nav_gross": 1.368415,
+          "final_nav_net": {
+            "base": 1.365714,
+            "stressed": 1.360328
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.001975,
+            "stressed": 0.005925
+          }
+        },
+        "surprise_only": {
+          "final_nav_gross": 1.026947,
+          "final_nav_net": {
+            "base": 1.026365,
+            "stressed": 1.025203
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.000567,
+            "stressed": 0.0017
+          }
+        },
+        "vol_target": {
+          "final_nav_gross": 1.352017,
+          "final_nav_net": {
+            "base": 1.348577,
+            "stressed": 1.341722
+          },
+          "n_rebalances": 261,
+          "total_cost": {
+            "base": 0.002546,
+            "stressed": 0.007637
+          }
+        }
+      }
+    }
+  }
+}

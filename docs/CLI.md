@@ -44,3 +44,24 @@ macrosignal validate
 macrosignal demo
 macrosignal dashboard
 ```
+
+## Continuous integration and clean-clone reproduction (task 8.10)
+
+`.github/workflows/ci.yml` has two jobs; neither needs secrets or network data:
+
+* **validation, lint, types, tests** (Python 3.11 and 3.13): stdlib-only governance validation,
+  editable install, `macrosignal validate`, `ruff check .`, `mypy src/macrosignal`, the PIT /
+  chronology tests (`tests/pit`), the deterministic regression fixtures (`tests/regression`: the
+  backtest fixture of task 6.13 and the demo reproduction fixture) and the full suite;
+* **clean-clone reproduction**: a fresh checkout with every API-key variable explicitly empty checks
+  that no generated artifacts are tracked, runs `macrosignal demo` into an empty workspace, then
+  `python -m macrosignal.reproduce --check tests/regression/fixtures/demo_reproduction.json`.
+
+`macrosignal.reproduce` re-runs the demo with the placeholder code commit, audits the stored
+artifacts for chronology leakage (feature availability, live-regime fit cutoffs and no smoothed
+states, pre-release expectations, gate inputs before decisions, execution after decisions, and the
+full decision audit trail of every rebalance) and compares a rounded fingerprint (panel row counts,
+regime occupancy and refit status, final gross / net NAVs and costs per strategy, report finding
+counts, selected variant) with the fixture.  Any leakage or drift exits non-zero.  Intended changes
+bump `DEMO_FIXTURE_VERSION` and record a new version with `--write` (which refuses to change an
+existing version).

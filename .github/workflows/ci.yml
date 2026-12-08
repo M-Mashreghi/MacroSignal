@@ -1,20 +1,28 @@
-name: bootstrap-validation
+name: ci
 
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   repository-integrity:
+    name: validation, lint, types, tests
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Compile bootstrap package
+          python-version: ${{ matrix.python-version }}
+      - name: Compile package
         run: python -m compileall -q src scripts
-      - name: Validate project governance and references
+      - name: Validate project governance and references (stdlib only)
         run: python scripts/validate_project.py
       - name: Install package with dev tooling
         run: python -m pip install -e ".[dev]"
@@ -24,5 +32,38 @@ jobs:
         run: ruff check .
       - name: Type check
         run: mypy src/macrosignal
-      - name: Test
+      - name: Point-in-time / chronology regression tests
+        run: pytest tests/pit
+      - name: Deterministic backtest and demo regression fixtures
+        run: pytest tests/regression
+      - name: Full test suite
         run: pytest
+
+  clean-clone-reproduction:
+    name: clean-clone reproduction (no API keys)
+    runs-on: ubuntu-latest
+    env:
+      # explicitly no credentials: the offline pipeline must not need any
+      MACROSIGNAL_FRED_API_KEY: ""
+      FRED_API_KEY: ""
+      MACROSIGNAL_BEA_API_KEY: ""
+      MACROSIGNAL_MARKET_DATA_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install package (runtime + dev)
+        run: python -m pip install -e ".[dev]"
+      - name: Confirm the clone carries no generated artifacts
+        run: |
+          test -z "$(git ls-files data/raw data/processed data/snapshots data/registry reports/runs | grep -v .gitkeep)"
+      - name: Offline demo from a clean workspace
+        run: |
+          export MACROSIGNAL_DATA_DIR="$RUNNER_TEMP/ws/data"
+          export MACROSIGNAL_REPORTS_DIR="$RUNNER_TEMP/ws/reports"
+          macrosignal demo
+      - name: Reproduction fixture and chronology-leakage audit
+        run: python -m macrosignal.reproduce --check tests/regression/fixtures/demo_reproduction.json
+      - name: Backtest regression fixture
+        run: pytest tests/regression/test_backtest_regression.py
