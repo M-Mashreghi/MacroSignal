@@ -207,3 +207,25 @@ protocol_id=, created_at=)` is the audit trail of every configuration tried.
 of test evaluations, reopen count).  `to_record()` is the `search_registry` mapping that
 `write_backtest` embeds in the backtest manifest; `save`/`load` round-trip canonical JSON with an
 unchanged `registry_hash`.
+
+## Selection-bias disclosure and deflated Sharpe (task 7.11)
+
+`macrosignal.evaluation.selection_bias`:
+
+* `selection_disclosure(registry, deflated=None)` writes plain-language lines from the search
+  registry: variants per family, every varied parameter with its dimension and number of values,
+  the selection metric (validation only), the frozen selection and its candidate count, whether and
+  how often the test segment was evaluated, and an explicit statement that the best result of a
+  search is biased upward.  A search reopened after test results produces a warning that test
+  performance is not out-of-sample.
+* `headline_sharpe(sharpe, disclosure)` is the only helper that formats a "best Sharpe" sentence.
+  It always names the number of registered variants and the selection metric, adds the DSR when
+  available and the contamination flag when set, and refuses to run without a frozen selection.
+* Optional statistics (Bailey & López de Prado): `probabilistic_sharpe_ratio` (PSR against a
+  per-period benchmark Sharpe, using sample skewness and non-excess kurtosis),
+  `expected_max_sharpe(n_trials, variance)` and `deflated_sharpe_ratio` (PSR against the expected
+  maximum Sharpe of the search; trial Sharpe variance is given directly or computed from the trial
+  Sharpe ratios).  Documented assumptions travel with every result: stationary, serially
+  independent returns; `n_trials` counts effectively independent trials (a smaller value than the
+  registered count must be justified and is disclosed); per-period Sharpe inside the formulas.
+  Fewer than 60 observations (default) or zero variance withholds the diagnostic.
