@@ -21,6 +21,7 @@ import streamlit as st
 from macrosignal.artifacts import ArtifactRegistry
 from macrosignal.config.settings import Settings
 from macrosignal.dashboard import (
+    audit_view,
     curve_view,
     event_view,
     macro_view,
@@ -53,6 +54,7 @@ PAGES: dict[str, PageFn] = {
     "Regimes": regime_view.render,
     "Event study": event_view.render,
     "Portfolio & backtest": portfolio_view.render,
+    "Decision audit": audit_view.render,
 }
 
 

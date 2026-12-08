@@ -126,3 +126,21 @@ either gross or net is refused), gross-and-net equity curves and net drawdowns f
 strategies under a chosen cost scenario, realized weights / costs / turnover on rebalance days,
 target weights and per-asset score decomposition from the stored decisions, and tradable-universe
 changes.
+
+## Historical decision audit trail (task 8.8)
+
+`audit_view.audit_record(run, strategy, decision_time)` assembles, from stored artifacts only, the
+complete context of one rebalance decision: the stored decision (signal session, decision and
+execution times, method, target weights, gate summary), realized pre/post-trade weights and
+turnover, the execution contract and cost model from the backtest manifest, every recorded gate
+input (panel `decision_inputs`: source, feature, `available_at`, precision, snapshot id, age at
+decision), the macro feature snapshot stored for the last decision time at or before it, the latest
+expectations / surprises released before it, the aligned contemporaneous regime (ex-post rows are
+never used) and the per-asset signal decomposition.  Any input whose `available_at` is after the
+decision time is listed as a violation.
+
+The record is keyed by `(run_id, strategy, decision_time)` and `audit_hash(record)` is stable, so
+the same key always reproduces the same audit.  `record_inputs(strategy, name, log, snapshot_ids)`
+wraps a strategy during the research run to capture each decision's gate inputs for the
+`decision_inputs` panel.  The *Decision audit* page lets the user pick a strategy and decision time
+and shows all sections with the reproduction key and audit hash.

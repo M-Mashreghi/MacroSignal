@@ -131,8 +131,8 @@ Update only after verification.
 - [x] **Task 8.4** — Yield Curve & Macro Transformation Dashboard — Commit: `50fe70f` — GitHub: `pushed`
 - [x] **Task 8.5** — Regime Timeline, State Alignment & Transition Dashboard — Commit: `70eb094` — GitHub: `pushed`
 - [x] **Task 8.6** — Cross-Asset Event Study Dashboard — Commit: `3025b4c` — GitHub: `pushed`
-- [x] **Task 8.7** — Portfolio / Backtest / Drawdown Dashboard — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 8.8** — Historical Decision Audit Trail — Commit: `—` — GitHub: `—`
+- [x] **Task 8.7** — Portfolio / Backtest / Drawdown Dashboard — Commit: `cc8ab8f` — GitHub: `pushed`
+- [x] **Task 8.8** — Historical Decision Audit Trail — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 8.9** — Typer CLI & One-Command Practical Demo — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.10** — GitHub Actions CI & Clean-Clone Reproduction — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.11** — Secrets, Data Licensing & Portfolio Release Checklist — Commit: `—` — GitHub: `—`
