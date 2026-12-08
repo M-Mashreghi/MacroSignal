@@ -18,8 +18,8 @@ tags on an existing, CI-green commit of `main`.
 - a binary / media asset (image, font, PDF, spreadsheet, binary data) is not listed with its source
   and licence in [ASSET_LICENSES.md](ASSET_LICENSES.md).
 
-It warns when there is no `LICENSE` file.  **Open owner decision:** choose the project's licence
-and add `LICENSE` before the repository is made public.
+It warns when there is no `LICENSE` file.  The code is licensed under MIT ([LICENSE](../LICENSE));
+the MIT licence covers the code only, not data from external sources.
 
 Manual checks before tagging:
 

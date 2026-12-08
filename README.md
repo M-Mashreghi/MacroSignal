@@ -247,8 +247,12 @@ macrosignal validate              # repository integrity checks
 [docs/CLI.md](docs/CLI.md) and [docs/DASHBOARD.md](docs/DASHBOARD.md).
 
 Before tagging a release follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) (secrets,
-data licensing, assets, clean-clone demo, screenshots/results, tag instructions).  The project has
-no `LICENSE` file yet: choosing one is an open decision for the owner.
+data licensing, assets, clean-clone demo, screenshots/results, tag instructions).
+
+## License
+
+The code is released under the [MIT License](LICENSE).  Data obtained from external sources keeps
+its own terms; see [docs/DATA_LICENSE_POLICY.md](docs/DATA_LICENSE_POLICY.md).
 
 ## Configuration
 

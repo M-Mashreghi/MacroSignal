@@ -4,6 +4,7 @@ name = "macrosignal"
 version = "0.1.0"
 description = "Point-in-time macro regime and cross-asset research platform"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 dependencies = [
   "pandas>=2.2",
   "numpy>=2.0",
