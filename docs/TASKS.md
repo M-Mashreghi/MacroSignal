@@ -121,11 +121,11 @@ Update only after verification.
 - [x] **Task 7.9** — Alternative Regime-Model Comparison — Commit: `c5c3680` — GitHub: `pushed`
 - [x] **Task 7.10** — Hyperparameter / Variant Search Audit Trail — Commit: `7a3bf79` — GitHub: `pushed`
 - [x] **Task 7.11** — Selection-Bias / Deflated-Performance Diagnostics — Commit: `6d8633d` — GitHub: `pushed`
-- [x] **Task 7.12** — Reproducible Research Report Builder — Commit: `pending` — GitHub: `pending`
+- [x] **Task 7.12** — Reproducible Research Report Builder — Commit: `c14c836` — GitHub: `pushed`
 
 ## Phase 8 — Dashboard, CLI, CI/CD & Portfolio Release
 
-- [ ] **Task 8.1** — Streamlit App Foundation & Run Selector — Commit: `—` — GitHub: `—`
+- [x] **Task 8.1** — Streamlit App Foundation & Run Selector — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 8.2** — Macro Snapshot & Ragged-Edge Freshness Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.3** — Release / Expectation / Surprise Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.4** — Yield Curve & Macro Transformation Dashboard — Commit: `—` — GitHub: `—`
