@@ -111,8 +111,8 @@ Update only after verification.
 ## Phase 7 — Evaluation, Robustness & Research Statistics
 
 - [x] **Task 7.1** — Performance Metrics Suite with Explicit Risk-Free Policy — Commit: `7f21d9d` — GitHub: `pushed`
-- [x] **Task 7.2** — Drawdown, Tail Risk & Exposure Analytics — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 7.3** — Regime-Conditioned Performance Attribution — Commit: `—` — GitHub: `—`
+- [x] **Task 7.2** — Drawdown, Tail Risk & Exposure Analytics — Commit: `4265fab` — GitHub: `pushed`
+- [x] **Task 7.3** — Regime-Conditioned Performance Attribution — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 7.4** — Signal Component Attribution — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.5** — Dependence-Aware Event / Strategy Inference — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.6** — Transaction-Cost Sensitivity Analysis — Commit: `—` — GitHub: `—`

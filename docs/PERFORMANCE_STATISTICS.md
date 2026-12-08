@@ -74,3 +74,17 @@ gives per-session gross / net exposure, cash weight, position count, largest
 weight and Herfindahl concentration of the holdings carried into the session.
 `risk_report(result, scenario)` bundles these for gross or a net cost
 scenario into a JSON-serializable `RiskReport` for the dashboard and report.
+
+## Regime-Conditioned Attribution (Task 7.3)
+
+`macrosignal.evaluation.regime_attribution.regime_attribution(returns, states,
+resolver)` assigns each holding-period session the canonical regime known at
+the previous session's close (when its holdings were set; `unknown` before the
+first observation) and reports, per regime and per `high` / `low` confidence
+bucket (dominant canonical probability times alignment confidence, threshold
+0.6 by default): sessions, time share, mean / annualized return, annualized
+volatility, compounded return and additive log-return contribution (the
+contributions sum to the total log return), with a `small_sample` flag below
+`min_sessions`. Unaligned raw state ids are refused. Diagnostic / smoothed
+states raise `LiveStateError` unless `diagnostic=True`, which labels the
+whole attribution as ex-post.
