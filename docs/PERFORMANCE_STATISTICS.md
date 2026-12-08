@@ -88,3 +88,16 @@ contributions sum to the total log return), with a `small_sample` flag below
 `min_sessions`. Unaligned raw state ids are refused. Diagnostic / smoothed
 states raise `LiveStateError` unless `diagnostic=True`, which labels the
 whole attribution as ex-post.
+
+## Signal Component Attribution (Task 7.4)
+
+`macrosignal.evaluation.component_attribution.component_attribution(result,
+returns)` uses transparent score-share attribution: each holding session's
+asset contribution `w_a r_a` is split across regime / surprise / trend in
+proportion to the weighted component scores stored by the decision that set
+the holdings (`<component>_weighted / total`); cash earns `cash`, positions
+without a positive total score are `unexplained`, and the parts add up to the
+gross return in every session (checked). Score shares describe what drove the
+positions, not causal effects, so `ablation_deltas(full, {no_regime, ...})`
+reports the gross / net final-NAV change when each component is removed, on
+identical chronology.
