@@ -127,3 +127,17 @@ over the declared risk-free series, total return, degradation versus gross)
 next to annual turnover, plus the breakeven uniform cost at which mean net
 excess return reaches zero and, optionally, at which it matches a benchmark's
 declared net scenario.
+
+## Subperiod & Crisis Robustness (Task 7.7)
+
+Partitions are pre-specified in `configs/evaluation/subperiods_v1.yaml`
+(decade subperiods and named, non-overlapping crisis windows such as `gfc`,
+`covid` and `inflation_2022`, with `registered_at`); changes require a new
+version. `macrosignal.evaluation.subperiods.subperiod_analysis(returns,
+risk_free, spec, frozen_before=...)` refuses partitions registered after
+`frozen_before` and reports, per subperiod, crisis episode and pooled
+`crisis` / `non_crisis` partition: sessions, annualized return and volatility,
+Sharpe, max drawdown and share of the total log return. It records the spec
+hash and flags `concentrated` results when one calendar year or crisis
+episode contributes more than half of a positive total, alongside the
+annualized return excluding the best year.

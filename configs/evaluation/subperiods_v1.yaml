@@ -1,0 +1,22 @@
+# Pre-specified evaluation partitions (Task 7.7).
+# Fixed before reading any test-period performance; changing them creates a new
+# version (subperiods_v2.yaml), never an edit of this file.
+# Crisis windows are approximate U.S. equity peak-to-trough episodes, used only
+# to partition the evaluation calendar (no market data is stored here).
+kind: subperiods
+name: subperiods_v1
+registered_at: "2026-12-08T00:00:00+00:00"
+
+subperiods:
+  - {name: "2000s", start: "2000-01-01", end: "2009-12-31"}
+  - {name: "2010s", start: "2010-01-01", end: "2019-12-31"}
+  - {name: "2020s", start: "2020-01-01", end: "2029-12-31"}
+
+crises:
+  - {name: "gfc", start: "2007-10-09", end: "2009-03-09"}
+  - {name: "euro_debt", start: "2011-04-29", end: "2011-10-03"}
+  - {name: "taper_tantrum", start: "2013-05-22", end: "2013-06-24"}
+  - {name: "china_deval", start: "2015-07-20", end: "2016-02-11"}
+  - {name: "q4_2018", start: "2018-09-20", end: "2018-12-24"}
+  - {name: "covid", start: "2020-02-19", end: "2020-03-23"}
+  - {name: "inflation_2022", start: "2022-01-03", end: "2022-10-12"}
