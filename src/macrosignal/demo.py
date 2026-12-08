@@ -507,10 +507,11 @@ def event_panels(
     computed = [
         r for r in records if r.status is SurpriseStatus.COMPUTED and r.raw_surprise is not None
     ]
-    sd = {
-        fam: float(np.std([r.raw_surprise for r in computed if r.release_family == fam], ddof=1))
-        for fam in {r.release_family for r in computed}
-    }
+    diffs: dict[str, list[float]] = {}
+    for r in computed:
+        assert r.raw_surprise is not None
+        diffs.setdefault(r.release_family, []).append(float(r.raw_surprise))
+    sd = {fam: float(np.std(v, ddof=1)) for fam, v in diffs.items()}
     events: dict[str, dict[str, Any]] = {}
     windows: list[EventWindowReturn] = []
     sessions_by_month: dict[str, list[date]] = {}
