@@ -101,3 +101,17 @@ gross return in every session (checked). Score shares describe what drove the
 positions, not causal effects, so `ablation_deltas(full, {no_regime, ...})`
 reports the gross / net final-NAV change when each component is removed, on
 identical chronology.
+
+## Dependence-Aware Inference (Task 7.5)
+
+`macrosignal.evaluation.inference` provides: `block_bootstrap_ci(x, stat)`
+(circular moving-block bootstrap percentile CI, fixed seed, block length
+`ceil(n^(1/3))` by default); `compare_returns(a, b)` (paired strategy vs
+benchmark comparison on identical sessions: annualized mean difference and
+Sharpe difference with block-bootstrap CIs and two-sided bootstrap p-values,
+both series resampled with the same blocks); `newey_west_mean(x, lags)` (HAC
+standard error and t-stat of a mean, Bartlett kernel, lags
+`floor(4 (n/100)^(2/9))` by default); and `hac_regression(y, {name: x})`
+(OLS with Newey-West covariance). Every result reports the sample count,
+block length / lags, seed and a plain-language assumptions statement,
+including that p-values are not adjusted for strategy search.
