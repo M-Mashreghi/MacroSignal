@@ -20,7 +20,7 @@ import streamlit as st
 
 from macrosignal.artifacts import ArtifactRegistry
 from macrosignal.config.settings import Settings
-from macrosignal.dashboard import curve_view, macro_view, release_view
+from macrosignal.dashboard import curve_view, macro_view, regime_view, release_view
 from macrosignal.dashboard.store import LoadedRun, RunStore
 
 PageFn = Callable[[Any, LoadedRun], None]
@@ -43,6 +43,7 @@ PAGES: dict[str, PageFn] = {
     "Macro snapshot": macro_view.render,
     "Releases & surprises": release_view.render,
     "Yield curve & transformations": curve_view.render,
+    "Regimes": regime_view.render,
 }
 
 

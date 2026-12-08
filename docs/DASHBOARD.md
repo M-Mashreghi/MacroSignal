@@ -71,3 +71,22 @@ The *Yield curve & transformations* page states that Treasury curves are stamped
 observation day (`inferred_eod`) and so are first used by the first decision after that day's
 close, warns when the displayed points are late-day only, lists stale curve features and refuses any
 row whose `available_at` is after its decision time.
+
+## Regime timeline, state alignment and transitions (task 8.5)
+
+Panels written by `regime_view`:
+
+* `regimes` (`regime_rows(observations)`): decision time, fit id and cutoff, probability type,
+  canonical state (hard label or argmax of canonical probabilities), `p_<state>` canonical
+  probabilities, alignment confidence and an `ex_post` flag for smoothed / diagnostic states.  A
+  live state without a canonical identity is refused;
+* `regime_refits` (`refit_rows(alignments)`): one row per raw→canonical mapping of every refit
+  with status, matching distance, confidence and ambiguity;
+* `regime_transitions` / `regime_states` (`diagnostic_panels(diagnostics)`): the stored
+  transition matrix and per-state occupancy / duration / flags.
+
+The *Regimes* page shows the canonical timeline and filtered probabilities from contemporaneous
+states only (a live row with a later fit cutoff or a smoothed probability type is refused), the
+transition matrix, state diagnostics, the mapping of a selected refit with a warning for
+ambiguous / low-confidence / non-ok mappings, and smoothed probabilities in a separate section under
+an "EX-POST ONLY" banner.
