@@ -61,3 +61,16 @@ series id differs from the declared spec, and reports gross and every net
 cost scenario separately plus `TradingMetrics` (rebalance count, mean turnover
 per rebalance, annual turnover, mean / max gross exposure, mean net exposure
 and mean cash weight).
+
+## Drawdown, Tail Risk & Exposure (Task 7.2)
+
+`macrosignal.evaluation.risk` works on the same holding-period series as the
+metrics suite. `drawdown_episodes(returns)` lists every peak / trough /
+recovery episode (depth, sessions to trough, to recovery, total duration;
+unrecovered episodes have `recovery=None`). `tail_risk(returns, levels)` gives
+historical VaR and expected shortfall (losses positive), worst session,
+skewness and excess kurtosis (at least 20 periods). `exposure_series(result)`
+gives per-session gross / net exposure, cash weight, position count, largest
+weight and Herfindahl concentration of the holdings carried into the session.
+`risk_report(result, scenario)` bundles these for gross or a net cost
+scenario into a JSON-serializable `RiskReport` for the dashboard and report.
