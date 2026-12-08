@@ -9,6 +9,65 @@ The project is designed around a hard constraint:
 
 > A good backtest is impossible if chronology is wrong.
 
+## Status
+
+All 104 planned tasks (8 phases) are implemented, tested and pushed; CI is green on
+Python 3.11 and 3.13, including a key-free clean-clone reproduction job.
+
+| check (run 2026-12-08) | result |
+|---|---|
+| `pytest` (unit 732, PIT 42, integration 12, regression 17) | **803 passed** in 1 min 58 s |
+| `macrosignal validate` (governance, links, configs, secrets, release hygiene) | passed, 0 warnings |
+| `macrosignal demo` (data → features → regimes → backtest → report, offline) | ~40 s |
+| `python -m macrosignal.reproduce --check ...` (fingerprint + chronology audit) | matches fixture, **0 leakage findings** |
+| dashboard, all 8 pages on the demo run (headless) | render without errors |
+
+> The numbers below come from `macrosignal demo`, which runs on a deterministic
+> **synthetic** dataset (seed 11, 2019-2023). They demonstrate the machinery, not an
+> economic result. Real FRED/ALFRED data are fetched with
+> `macrosignal data build --source fred` and need your own API key.
+
+### Demo results (synthetic data)
+
+Weekly rebalancing, execution at the next session close, costs 5 bps (base) and 15 bps
+(stressed), zero cash return. Net figures use base costs.
+
+| strategy | kind | CAGR gross | CAGR net | Sharpe net | max drawdown net | final NAV net (stressed) |
+|---|---|---|---|---|---|---|
+| equal_weight | benchmark | 5.45% | 5.40% | 0.60 | -14.5% | 1.293 |
+| static 60/40 | benchmark | 6.49% | 6.45% | 0.59 | -24.5% | 1.360 |
+| vol_target | benchmark | 6.23% | 6.18% | 0.63 | -20.9% | 1.342 |
+| signal_full | strategy | 1.70% | 1.14% | 0.20 | -16.1% | 1.002 |
+| no_trend | ablation | 3.81% | 3.35% | 0.52 | -11.2% | 1.127 |
+| regime_only | ablation | 3.50% | 3.05% | 0.51 | -12.6% | 1.112 |
+
+Findings, reported with their context:
+
+- **No strategy beats the benchmarks** on this synthetic market, and costs matter: the full
+  signal loses about 0.6 pp of CAGR to base costs, and under stressed costs its final NAV falls to
+  1.002, roughly break-even.
+- **Selection bias disclosure:** 6 non-benchmark variants were registered. `no_trend` was selected
+  on 2019-2021 validation Sharpe (0.63) and frozen before the 2022-2023 test was opened. On the
+  test period `no_trend` scored 0.52 and `regime_only` scored 0.63, so the validation winner was
+  not the test winner.
+- **Regimes:** yearly walk-forward HMM refits, all 4 aligned `ok` to the canonical
+  `growth_disinflation` / `slowdown_inflation` identities (minimum mapping confidence 0.94);
+  occupancy 47% / 53%, mean spell ≈ 32-35 weeks.
+- **Event study:** 5 of 6 release-day groups have bootstrap CIs that include zero (null). Every event
+  is flagged as contaminated because growth and inflation are released together.
+- **Audit trail:** 2,349 stored decisions, each reproducible from run id + strategy + timestamp,
+  with no availability violations.
+
+### Dashboard
+
+| Portfolio & backtest (gross and net, benchmarks) | Regime timeline (filtered, aligned) |
+|---|---|
+| ![Portfolio](docs/images/dashboard_portfolio.png) | ![Regimes](docs/images/dashboard_regimes.png) |
+| **Decision audit trail** | **Macro snapshot (ragged edge)** |
+| ![Audit](docs/images/dashboard_audit.png) | ![Macro snapshot](docs/images/dashboard_macro.png) |
+
+_Screenshots: synthetic demo data._
+
 ## What the Finished Project Does
 
 ```text
@@ -288,7 +347,7 @@ Implement
 → STOP
 ```
 
-Start with Task 1.1 in `docs/PROJECT_PHASES_AND_TASKS.md`.
+All tasks are complete; the ledger with commit hashes is `docs/TASKS.md`.
 
 ## Final Design Audit
 
