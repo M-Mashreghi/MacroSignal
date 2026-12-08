@@ -118,8 +118,8 @@ Update only after verification.
 - [x] **Task 7.6** — Transaction-Cost Sensitivity Analysis — Commit: `f724cc6` — GitHub: `pushed`
 - [x] **Task 7.7** — Subperiod / Crisis Robustness Analysis — Commit: `27351cc` — GitHub: `pushed`
 - [x] **Task 7.8** — Asset-Universe Ablation Analysis — Commit: `e8e1cf1` — GitHub: `pushed`
-- [x] **Task 7.9** — Alternative Regime-Model Comparison — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 7.10** — Hyperparameter / Variant Search Audit Trail — Commit: `—` — GitHub: `—`
+- [x] **Task 7.9** — Alternative Regime-Model Comparison — Commit: `c5c3680` — GitHub: `pushed`
+- [x] **Task 7.10** — Hyperparameter / Variant Search Audit Trail — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 7.11** — Selection-Bias / Deflated-Performance Diagnostics — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.12** — Reproducible Research Report Builder — Commit: `—` — GitHub: `—`
 

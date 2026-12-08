@@ -183,3 +183,27 @@ criterion `mean_duration` or `score`) uses validation statistics only.  The choi
 the validation table (`selection_hash`) are frozen before test statistics are computed; changing
 only test ranges leaves both unchanged (tested).  Test results are reported for every model and
 never feed back into the choice.
+
+## Variant search audit trail (task 7.10)
+
+`macrosignal.evaluation.search_registry.SearchRegistry(registry_id, selection_metric=, direction=,
+protocol_id=, created_at=)` is the audit trail of every configuration tried.
+
+* `register(family, params, dimensions, registered_at=)` - every parameter must be tagged with a
+  `SearchDimension` (`model`, `horizon`, `signal_weight`, `decay`, `universe`, `portfolio`,
+  `cost`, `feature`, `other`).  The variant id is a hash of family + params, so re-registering is
+  a no-op.
+* `record(variant_id, "train" | "validation", value, ...)` stores the selection metric (or a named
+  metric) with optional split-plan hash and run id.  Unregistered variants are refused.
+* `freeze_selection(...)` picks the best validation value (or an explicit registered variant with a
+  validation result) and stores the rationale, the number of candidates and a hash of all
+  validation values.  After the freeze no train/validation results or new variants are accepted.
+* `record_test(...)` is accepted only after the freeze and never changes the selection.
+* Registering or reselecting after test values were seen raises `SearchProtocolError`.  The only
+  way around is `reopen(reason, at=)`, which is stored permanently and marks the registry
+  `test_contaminated`; reports must disclose it (task 7.11).
+
+`summary()` lists the search breadth (variants per family, distinct values per dimension, number
+of test evaluations, reopen count).  `to_record()` is the `search_registry` mapping that
+`write_backtest` embeds in the backtest manifest; `save`/`load` round-trip canonical JSON with an
+unchanged `registry_hash`.
