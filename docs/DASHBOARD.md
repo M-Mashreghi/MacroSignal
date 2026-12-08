@@ -39,3 +39,16 @@ it, re-checking `available_at <= as_of` for every cell.  There is no code path t
 revised data.  A freshness summary shows feature count, stale features, counts by availability
 precision, maximum age and updated features; a per-feature history shows value, age and stale flag
 over time.
+
+## Releases, expectations and surprises (task 8.3)
+
+Panel `releases` (`release_view.release_rows(records)`) stores each `SurpriseRecord`: release id,
+family and timestamp, actual stage, initial actual and its availability, expectation type,
+provider, value and availability, raw difference, units, series key, feature and status.
+
+The *Releases & surprises* page filters by release family and shows three separate tables:
+market surprise (consensus), model forecast error (labelled "not a market surprise") and proxy
+surprise.  A row whose label does not match its expectation type, whose expectation was available
+at or after the release, or whose missing record carries a value is refused.  Records with status
+`missing_expectation` / `missing_actual` are listed in a *Missing / unmatched expectations* table
+with a warning; nothing is imputed.
