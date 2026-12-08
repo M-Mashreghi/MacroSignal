@@ -24,6 +24,7 @@ from macrosignal.dashboard import (
     curve_view,
     event_view,
     macro_view,
+    portfolio_view,
     regime_view,
     release_view,
 )
@@ -51,6 +52,7 @@ PAGES: dict[str, PageFn] = {
     "Yield curve & transformations": curve_view.render,
     "Regimes": regime_view.render,
     "Event study": event_view.render,
+    "Portfolio & backtest": portfolio_view.render,
 }
 
 

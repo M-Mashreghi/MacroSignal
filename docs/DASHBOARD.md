@@ -108,3 +108,21 @@ The *Event study* page filters by release family, surprise bucket, regime, asset
 the stored statistics with a small-sample warning and the filtered events with the number flagged as
 overlapping / contaminated.  The intraday section is blocked unless `event_meta` declares intraday
 market data.
+
+## Portfolio, backtest and drawdowns (task 8.7)
+
+Sources: the run's backtest artifact (`summary.json`, `decisions.json`) plus two panels written by
+`portfolio_view`:
+
+* `portfolio_daily` (`portfolio_daily_rows(suite)`): per strategy and session the gross and
+  per-scenario net returns, costs, traded notional, rebalance flag, realized end-of-session weights
+  (`w_<asset>`), gross / net NAV and drawdowns;
+* `universe` (`universe_rows(universe_fn, sessions)`): the tradable universe on every date it changes
+  with added / removed assets and exclusion reasons.
+
+The *Portfolio & backtest* page shows a summary with gross and per-scenario net NAV, total cost,
+turnover and rebalance count side by side for every suite member including benchmarks (a row missing
+either gross or net is refused), gross-and-net equity curves and net drawdowns for selected
+strategies under a chosen cost scenario, realized weights / costs / turnover on rebalance days,
+target weights and per-asset score decomposition from the stored decisions, and tradable-universe
+changes.
