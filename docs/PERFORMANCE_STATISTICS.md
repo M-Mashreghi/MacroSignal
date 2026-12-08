@@ -229,3 +229,29 @@ unchanged `registry_hash`.
   independent returns; `n_trials` counts effectively independent trials (a smaller value than the
   registered count must be justified and is disclosed); per-period Sharpe inside the formulas.
   Fewer than 60 observations (default) or zero variance withholds the diagnostic.
+
+## Reproducible research report builder (task 7.12)
+
+`macrosignal.reporting.report.build_report(inputs, out_dir)` lays out already-computed results
+(it computes no statistics) into:
+
+```text
+<out_dir>/report.md           sections below, in fixed order
+<out_dir>/report.json         metadata + report_hash
+<out_dir>/tables/<name>.csv   every table
+<out_dir>/figures/<name>.svg  every figure (dependency-free, deterministic SVG)
+```
+
+Sections: data integrity and provenance (source table: source, series id, snapshot id,
+availability precision, retrieval time, licence note), point-in-time methodology (the availability
+rule plus every PIT check passed in), regimes, event studies, backtests, robustness, selection bias,
+null and negative results, limitations.
+
+Rules: each content section (data integrity, regimes, event studies, backtests, robustness) needs a
+table, figure or finding, or an explicit `skipped` reason.  Null, negative and inconclusive findings
+are always copied into the *Null and negative results* section.  Any table with a Sharpe column
+requires a `SelectionDisclosure` whose registry id equals the run's `search_registry_id`.  A failed
+PIT check blocks the report.  `report.json` stores run id, run-manifest hash, snapshot id, protocol,
+code commit, seed, per-slot config hashes, search registry id/hash/summary, sources, PIT checks,
+skipped sections, finding counts and the hash of every written file; identical inputs give
+byte-identical output and the same `report_hash`.

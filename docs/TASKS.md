@@ -120,8 +120,8 @@ Update only after verification.
 - [x] **Task 7.8** — Asset-Universe Ablation Analysis — Commit: `e8e1cf1` — GitHub: `pushed`
 - [x] **Task 7.9** — Alternative Regime-Model Comparison — Commit: `c5c3680` — GitHub: `pushed`
 - [x] **Task 7.10** — Hyperparameter / Variant Search Audit Trail — Commit: `7a3bf79` — GitHub: `pushed`
-- [x] **Task 7.11** — Selection-Bias / Deflated-Performance Diagnostics — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 7.12** — Reproducible Research Report Builder — Commit: `—` — GitHub: `—`
+- [x] **Task 7.11** — Selection-Bias / Deflated-Performance Diagnostics — Commit: `6d8633d` — GitHub: `pushed`
+- [x] **Task 7.12** — Reproducible Research Report Builder — Commit: `pending` — GitHub: `pending`
 
 ## Phase 8 — Dashboard, CLI, CI/CD & Portfolio Release
 
