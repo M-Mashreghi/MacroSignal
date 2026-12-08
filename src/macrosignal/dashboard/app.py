@@ -20,6 +20,7 @@ import streamlit as st
 
 from macrosignal.artifacts import ArtifactRegistry
 from macrosignal.config.settings import Settings
+from macrosignal.dashboard import macro_view
 from macrosignal.dashboard.store import LoadedRun, RunStore
 
 PageFn = Callable[[Any, LoadedRun], None]
@@ -37,7 +38,10 @@ def page_overview(ui: Any, run: LoadedRun) -> None:
     ui.dataframe(meta["artifacts"])
 
 
-PAGES: dict[str, PageFn] = {"Overview": page_overview}
+PAGES: dict[str, PageFn] = {
+    "Overview": page_overview,
+    "Macro snapshot": macro_view.render,
+}
 
 
 def store_from_settings(settings: Settings | None = None) -> RunStore:

@@ -25,3 +25,17 @@ Runs are discovered from the artifact registry under `MACROSIGNAL_DATA_DIR` /
 * `macrosignal.dashboard.app` shows a run selector in the sidebar, a page selector, and the
   *Overview* page with run id, snapshot id, protocol, code commit, seed, search registry id,
   per-slot config hashes, panels and per-artifact integrity status.
+
+## Macro snapshot and ragged-edge freshness (task 8.2)
+
+Panel `macro_snapshot` (`macro_view.macro_snapshot_rows(frame)`) stores every cell of the run's
+point-in-time `AsOfFeatureFrame`: decision time, feature, value, `available_at`, availability
+precision, reference period, age since availability (days), age since reference period, stale flag
+and whether the value was updated since the previous decision time.
+
+The *Macro snapshot* page lets the user pick an as-of date.  It resolves to the last stored
+decision time at or before that date (never a later one) and shows exactly the cells stored for
+it, re-checking `available_at <= as_of` for every cell.  There is no code path to current or
+revised data.  A freshness summary shows feature count, stale features, counts by availability
+precision, maximum age and updated features; a per-feature history shows value, age and stale flag
+over time.

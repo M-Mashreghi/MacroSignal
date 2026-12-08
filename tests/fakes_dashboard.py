@@ -70,3 +70,19 @@ def write_run(
         )
     write_dashboard_bundle(reg, run, panels or {}, created_at=CREATED)
     return reg, run
+
+
+def app_test(root: Path, page: str | None = None):  # type: ignore[no-untyped-def]
+    """Headless Streamlit AppTest of the dashboard over the registry under ``root``."""
+    from streamlit.testing.v1 import AppTest
+
+    code = (
+        "from macrosignal.artifacts import ArtifactRegistry\n"
+        "from macrosignal.dashboard.app import main\n"
+        "from macrosignal.dashboard.store import RunStore\n"
+        f"main(RunStore(ArtifactRegistry({str(root / 'data')!r}, {str(root / 'reports')!r})))\n"
+    )
+    at = AppTest.from_string(code, default_timeout=60).run()
+    if page is not None:
+        at.sidebar.radio[0].set_value(page).run()
+    return at

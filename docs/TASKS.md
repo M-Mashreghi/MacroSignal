@@ -125,8 +125,8 @@ Update only after verification.
 
 ## Phase 8 — Dashboard, CLI, CI/CD & Portfolio Release
 
-- [x] **Task 8.1** — Streamlit App Foundation & Run Selector — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 8.2** — Macro Snapshot & Ragged-Edge Freshness Dashboard — Commit: `—` — GitHub: `—`
+- [x] **Task 8.1** — Streamlit App Foundation & Run Selector — Commit: `a93ce7b` — GitHub: `pushed`
+- [x] **Task 8.2** — Macro Snapshot & Ragged-Edge Freshness Dashboard — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 8.3** — Release / Expectation / Surprise Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.4** — Yield Curve & Macro Transformation Dashboard — Commit: `—` — GitHub: `—`
 - [ ] **Task 8.5** — Regime Timeline, State Alignment & Transition Dashboard — Commit: `—` — GitHub: `—`
