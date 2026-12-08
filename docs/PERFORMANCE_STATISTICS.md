@@ -154,3 +154,32 @@ on otherwise identical settings and reports annualized return, Sharpe and
 final NAV against the full-universe run, flagging
 `single_asset_dependence` when removing one group flips a positive return
 negative or cuts it by more than half.
+
+## Alternative regime-model comparison (task 7.9)
+
+`macrosignal.evaluation.regime_comparison.compare_regime_models(frame, folds, config)` compares
+four regime approaches on the **same** `ChronoSplit` folds (each fold must have a validation range):
+
+| model | states used | identity handling |
+|---|---|---|
+| `rule` | quadrant rule, expanding thresholds from earlier decision times only | canonical by construction, no fit |
+| `gmm` | mixture posterior, argmax | aligned to canonical quadrant identities after every refit |
+| `hmm` | **filtered** probabilities, argmax (smoothed never used) | aligned the same way |
+| `factor` | standardized features reconstructed from the first *k* training-window PCs, quadrant at 0 | sign-invariant, no alignment needed |
+
+Per fold every fitted model is fitted twice on history only: a selection fit with cutoff at the
+end of training (labels the validation range) and a test fit with cutoff at `fit_cutoff`
+(end of validation; labels the test range).  GMM/HMM canonical identities are bootstrapped from
+the first fit and rolled forward; a refit whose alignment is not `ok` contributes no labels
+(`excluded_alignment`).
+
+Reported per model and segment: coverage, occupancy, spells, mean spell duration, switch rate,
+refit counts by alignment status, min/mean mapping confidence, an optional user score, and a
+pairwise label-agreement matrix.  Every refit is listed with its cutoff, status and raw→canonical
+mapping.
+
+Selection (`ComparisonSelectionPolicy`: min coverage, min mean duration, max ambiguous refits,
+criterion `mean_duration` or `score`) uses validation statistics only.  The choice and a hash of
+the validation table (`selection_hash`) are frozen before test statistics are computed; changing
+only test ranges leaves both unchanged (tested).  Test results are reported for every model and
+never feed back into the choice.
