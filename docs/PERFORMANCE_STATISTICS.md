@@ -115,3 +115,15 @@ standard error and t-stat of a mean, Bartlett kernel, lags
 (OLS with Newey-West covariance). Every result reports the sample count,
 block length / lags, seed and a plain-language assumptions statement,
 including that p-values are not adjusted for strategy search.
+
+## Transaction-Cost Sensitivity (Task 7.6)
+
+`macrosignal.evaluation.cost_sensitivity.cost_sensitivity(result, risk_free,
+grid_bps, benchmark)` re-prices one fixed weight path (weights never depend
+on costs) under uniform costs `net = gross - traded * bps / 1e4`, so the
+strategy is never re-run or re-tuned per cost level. It reports gross, the
+run's declared scenarios and a bps grid (annualized net return, net Sharpe
+over the declared risk-free series, total return, degradation versus gross)
+next to annual turnover, plus the breakeven uniform cost at which mean net
+excess return reaches zero and, optionally, at which it matches a benchmark's
+declared net scenario.

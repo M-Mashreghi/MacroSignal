@@ -114,8 +114,8 @@ Update only after verification.
 - [x] **Task 7.2** — Drawdown, Tail Risk & Exposure Analytics — Commit: `4265fab` — GitHub: `pushed`
 - [x] **Task 7.3** — Regime-Conditioned Performance Attribution — Commit: `a8b8d38` — GitHub: `pushed`
 - [x] **Task 7.4** — Signal Component Attribution — Commit: `a6fc47a` — GitHub: `pushed`
-- [x] **Task 7.5** — Dependence-Aware Event / Strategy Inference — Commit: `pending` — GitHub: `pending`
-- [ ] **Task 7.6** — Transaction-Cost Sensitivity Analysis — Commit: `—` — GitHub: `—`
+- [x] **Task 7.5** — Dependence-Aware Event / Strategy Inference — Commit: `04d84a7` — GitHub: `pushed`
+- [x] **Task 7.6** — Transaction-Cost Sensitivity Analysis — Commit: `pending` — GitHub: `pending`
 - [ ] **Task 7.7** — Subperiod / Crisis Robustness Analysis — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.8** — Asset-Universe Ablation Analysis — Commit: `—` — GitHub: `—`
 - [ ] **Task 7.9** — Alternative Regime-Model Comparison — Commit: `—` — GitHub: `—`
